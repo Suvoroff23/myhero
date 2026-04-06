@@ -1,0 +1,187 @@
+<nav class="d-none d-xl-block sticky-top">
+    <div class="row">
+        <div class="col-md-10 navbar bg-dark border-bottom border-body navbar-expand-md" data-bs-theme="dark">
+            <ul class="nav nav-pills ms-5 me-auto mb-2 mb-lg-0 p-1">
+                <li class="nav-item">
+                    <a class="nav-link <% if (page_name == 'login') { %>public-light<% } %>" href="/accounts/admin/login">Главная</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <% if (page_name == 'events') { %>public-light<% } %>" href="/accounts/admin/events">События</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <% if (page_name == 'codex') { %>public-light<% } %>" href="/accounts/admin/codexies">Высказывания (кодекс)</a>
+                </li>
+                <li class="nav-item">
+                    <div class="dropdown ms-3 me-3">
+                        <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            непроверенные аккаунты
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/accounts/admin/organizations?verified=false">Организации</a></li>
+                            <li><a class="dropdown-item" href="/accounts/admin/adjudicators?verified=false">Члены жюри</a></li>
+                            <li><a class="dropdown-item" href="/accounts/admin/education_managements?verified=false">Управление образованием</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <div class="dropdown ms-3 me-3">
+                        <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            статистика
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/accounts/admin/organizations?verified=true">Организации</a></li>
+                            <li><a class="dropdown-item" href="/accounts/admin/adjudicators?verified=true">Члены жюри</a></li>
+                            <li><a class="dropdown-item" href="/accounts/admin/participants?verified=true">Участники</a></li>
+                            <li><a class="dropdown-item" href="/accounts/admin/education_managements?verified=true">Управление образованием</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <% if (page_name == 'contest_dates') { %>public-light<% } %>" href="/accounts/admin/contest_dates">Управление датами</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <% if (page_name == 'adjudicators_management') { %>public-light<% } %>" href="/accounts/admin/adjudicators_management">Управление членами жюри</a>
+                </li>
+                <li class="nav-item">
+                    <div class="dropdown ms-3 me-3">
+                        <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            страницы
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/accounts/admin/index_html">Главная</a></li>
+                            <li><a class="dropdown-item" href="/accounts/admin/about_contest_html">О конкурсе</a></li>
+                            <li><a class="dropdown-item" href="/accounts/admin/family_tree_html">Древо рода</a></li>
+                            <li><a class="dropdown-item" href="/accounts/admin/contacts_html">Контакты</a></li>
+                            <li><a class="dropdown-item" href="/accounts/admin/about_html">О нас</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <% if (page_name == 'files') { %>public-light<% } %>" href="/accounts/admin/uploaded">Файлы для контента</a>
+                </li>
+            </ul>
+        </div>
+        <div class="col-md-2 bg-dark border-bottom border-body d-flex justify-content-end align-items-center">
+            <a class="btn public-light me-5" role="button" href="/">На платформу</a>
+        </div>
+    </div>
+</nav>
+<nav class="navbar bg-dark border-bottom border-body text-light d-lg-block d-xl-none sticky-top" data-bs-theme="dark">
+    <a class="btn public-main" data-bs-toggle="offcanvas" href="#offcanvasNavigation" role="button" aria-controls="offcanvasNavigation">
+        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-list" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
+        </svg>
+    </a>
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavigation" aria-labelledby="offcanvasNavigationLabel">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="offcanvasNavigationLabel">Навигация по платформе</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                    <a class="btn public-main" href="/accounts/admin/login" role="button">
+                        <div class="d-flex">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-flag-fill" viewBox="0 0 16 16">
+                                <path d="M14.778.085A.5.5 0 0 1 15 .5V8a.5.5 0 0 1-.314.464L14.5 8l.186.464-.003.001-.006.003-.023.009a12 12 0 0 1-.397.15c-.264.095-.631.223-1.047.35-.816.252-1.879.523-2.71.523-.847 0-1.548-.28-2.158-.525l-.028-.01C7.68 8.71 7.14 8.5 6.5 8.5c-.7 0-1.638.23-2.437.477A20 20 0 0 0 3 9.342V15.5a.5.5 0 0 1-1 0V.5a.5.5 0 0 1 1 0v.282c.226-.079.496-.17.79-.26C4.606.272 5.67 0 6.5 0c.84 0 1.524.277 2.121.519l.043.018C9.286.788 9.828 1 10.5 1c.7 0 1.638-.23 2.437-.477a20 20 0 0 0 1.349-.476l.019-.007.004-.002h.001"/>
+                            </svg>
+                            <h6 class="ps-3">Главная</h6>
+                        </div>
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <a class="btn public-main" href="/accounts/admin/events" role="button">
+                        <div class="d-flex">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-calendar-week-fill" viewBox="0 0 16 16">
+                                <path d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M9.5 7h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5m3 0h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5M2 10.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3.5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5"/>
+                            </svg>
+                            <h6 class="ps-3">События</h6>
+                        </div>
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <a class="btn public-main" href="/accounts/admin/codexies" role="button">
+                        <div class="d-flex">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-blockquote-left" viewBox="0 0 16 16">
+                                <path d="M2.5 3a.5.5 0 0 0 0 1h11a.5.5 0 0 0 0-1zm5 3a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1zm-5 3a.5.5 0 0 0 0 1h11a.5.5 0 0 0 0-1zm.79-5.373q.168-.117.444-.275L3.524 6q-.183.111-.452.287-.27.176-.51.428a2.4 2.4 0 0 0-.398.562Q2 7.587 2 7.969q0 .54.217.873.217.328.72.328.322 0 .504-.211a.7.7 0 0 0 .188-.463q0-.345-.211-.521-.205-.182-.568-.182h-.282q.036-.305.123-.498a1.4 1.4 0 0 1 .252-.37 2 2 0 0 1 .346-.298zm2.167 0q.17-.117.445-.275L5.692 6q-.183.111-.452.287-.27.176-.51.428a2.4 2.4 0 0 0-.398.562q-.165.31-.164.692 0 .54.217.873.217.328.72.328.322 0 .504-.211a.7.7 0 0 0 .188-.463q0-.345-.211-.521-.205-.182-.568-.182h-.282a1.8 1.8 0 0 1 .118-.492q.087-.194.257-.375a2 2 0 0 1 .346-.3z"/>
+                            </svg>
+                            <h6 class="ps-3">Высказывания (кодекс)</h6>
+                        </div>
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <div class="dropdown ms-3 me-3">
+                        <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            непроверенные аккаунты
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/accounts/admin/organizations?verified=false">Организации</a></li>
+                            <li><a class="dropdown-item" href="/accounts/admin/adjudicators?verified=false">Члены жюри</a></li>
+                            <li><a class="dropdown-item" href="/accounts/admin/education_managements?verified=false">Управление образованием</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="list-group-item">
+                    <div class="dropdown ms-3 me-3">
+                        <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            статистика
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/accounts/admin/organizations?verified=true">Организации</a></li>
+                            <li><a class="dropdown-item" href="/accounts/admin/adjudicators?verified=true">Члены жюри</a></li>
+                            <li><a class="dropdown-item" href="/accounts/admin/participants?verified=true">Участники</a></li>
+                            <li><a class="dropdown-item" href="/accounts/admin/education_managements?verified=true">Управление образованием</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="list-group-item">
+                    <a class="btn public-main" href="/accounts/admin/contest_dates" role="button">
+                        <div class="d-flex">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-calendar-minus-fill" viewBox="0 0 16 16">
+                                <path d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M6 10h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1 0-1"/>
+                            </svg>
+                            <h6 class="ps-3">Управление датами</h6>
+                        </div>
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <a class="btn public-main" href="/accounts/admin/adjudicators_management" role="button">
+                        <div class="d-flex">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-person-lines-fill" viewBox="0 0 16 16">
+                                <path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5m.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1z"/>
+                            </svg>
+                            <h6 class="ps-3">Управление членами жюри</h6>
+                        </div>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <div class="dropdown ms-3 me-3">
+                        <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            страницы
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/accounts/admin/index_html">Главная</a></li>
+                            <li><a class="dropdown-item" href="/accounts/admin/about_contest_html">О конкурсе</a></li>
+                            <li><a class="dropdown-item" href="/accounts/admin/family_tree_html">Древо рода</a></li>
+                            <li><a class="dropdown-item" href="/accounts/admin/contacts_html">Контакты</a></li>
+                            <li><a class="dropdown-item" href="/accounts/admin/about_html">О нас</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="list-group-item">
+                    <a class="btn public-main" href="/accounts/admin/uploaded" role="button">
+                        <div class="d-flex">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-person-lines-fill" viewBox="0 0 16 16">
+                                <path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5m.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1z"/>
+                            </svg>
+                            <h6 class="ps-3">Файлы для контента</h6>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+            <hr />
+            <a class="btn public-light" href="/" role="button">На платформу</a>
+        </div>
+    </div>
+</nav>
+

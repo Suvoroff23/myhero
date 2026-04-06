@@ -1,0 +1,83 @@
+<nav class="d-none d-xl-block sticky-top">
+    <div class="row">
+        <div class="col-md-10 navbar bg-dark border-bottom border-body navbar-expand-md" data-bs-theme="dark">
+            <ul class="nav nav-pills ms-5 me-auto mb-2 mb-lg-0 p-1">
+                <li class="nav-item">
+                    <a class="nav-link <% if (page_name == 'login') { %>public-light<% } %>" href="/accounts/adjudicator/login">Главная</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <% if (page_name == 'account') { %>public-light<% } %>" href="/accounts/adjudicator/account">Мой аккаунт</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <% if (page_name == 'organizations_unverified') { %>public-light<% } %>" href="/accounts/adjudicator/organizations_unverified">Непроверенные</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <% if (page_name == 'organizations_verified') { %>public-light<% } %>" href="/accounts/adjudicator/organizations_verified">Проверенные</a>
+                </li>
+            </ul>
+        </div>
+        <div class="col-md-2 bg-dark border-bottom border-body d-flex justify-content-end align-items-center">
+            <a class="btn public-light me-5" role="button" href="/">На платформу</a>
+        </div>
+    </div>
+</nav>
+<nav class="navbar bg-dark border-bottom border-body text-light d-lg-block d-xl-none sticky-top" data-bs-theme="dark">
+    <a class="btn public-main" data-bs-toggle="offcanvas" href="#offcanvasNavigation" role="button" aria-controls="offcanvasNavigation">
+        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-list" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
+        </svg>
+    </a>
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavigation" aria-labelledby="offcanvasNavigationLabel">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="offcanvasNavigationLabel">Навигация по платформе</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                    <a class="btn public-main" href="/accounts/adjudicator/login" role="button">
+                        <div class="d-flex">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-flag-fill" viewBox="0 0 16 16">
+                                <path d="M14.778.085A.5.5 0 0 1 15 .5V8a.5.5 0 0 1-.314.464L14.5 8l.186.464-.003.001-.006.003-.023.009a12 12 0 0 1-.397.15c-.264.095-.631.223-1.047.35-.816.252-1.879.523-2.71.523-.847 0-1.548-.28-2.158-.525l-.028-.01C7.68 8.71 7.14 8.5 6.5 8.5c-.7 0-1.638.23-2.437.477A20 20 0 0 0 3 9.342V15.5a.5.5 0 0 1-1 0V.5a.5.5 0 0 1 1 0v.282c.226-.079.496-.17.79-.26C4.606.272 5.67 0 6.5 0c.84 0 1.524.277 2.121.519l.043.018C9.286.788 9.828 1 10.5 1c.7 0 1.638-.23 2.437-.477a20 20 0 0 0 1.349-.476l.019-.007.004-.002h.001"/>
+                            </svg>
+                            <h6 class="ps-3">Главная</h6>
+                        </div>
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <a class="btn public-main" href="/accounts/adjudicator/account" role="button">
+                        <div class="d-flex">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-file-person-fill" viewBox="0 0 16 16">
+                                <path d="M12 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2m-1 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0m-3 4c2.623 0 4.146.826 5 1.755V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-1.245C3.854 11.825 5.377 11 8 11"/>
+                              </svg>
+                            <h6 class="ps-3">Мой аккаунт</h6>
+                        </div>
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <a class="btn public-main" href="/accounts/adjudicator/organizations_unverified" role="button">
+                        <div class="d-flex">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-app" viewBox="0 0 16 16">
+                                <path d="M11 2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zM5 1a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4V5a4 4 0 0 0-4-4z"/>
+                            </svg>
+                            <h6 class="ps-3">Непроверенные</h6>
+                        </div>
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <a class="btn public-main" href="/accounts/adjudicator/organizations_verified" role="button">
+                        <div class="d-flex">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-check-square-fill" viewBox="0 0 16 16">
+                                <path d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm10.03 4.97a.75.75 0 0 1 .011 1.05l-3.992 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.75.75 0 0 1 1.08-.022z"/>
+                              </svg>
+                            <h6 class="ps-3">Проверенные</h6>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+            <hr />
+            <a class="btn public-light" href="/" role="button">На платформу</a>
+        </div>
+    </div>
+</nav>
+

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Инициализация аккаунта участника</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs', {page_name: 'account'}) %>
+        <h1 class="text-center">Инициализация аккаунта участника</h1>
+        <div class="container">
+            <% if (status == 'ok') { %>
+            <div class="card public-light">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } else if(status == 'error'){ %>
+            <div class="card text-white  bg-danger">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <div class="container">
+            <div class="card p-4 bg-dark text-warning mt-3 mb-3" style="background-color: #666666;">
+                <h4 class="text-center">Ваше произведение будет доступно для голосования и просмотра после проверки представителями вашей школы, которую вы указали выше.</h4>
+            </div>
+            <form method="post" enctype="multipart/form-data" action="/accounts/participant/init">
+                <div class="public-light">
+                    <h2 class="text-center">Информация об участнике:</h2>
+                </div>
+                <div class="mb-3 card p-2">
+                    <label for="init_participant_photo" class="form-label">Выберите вашу фотографию (Дополнительно):</label>
+                    <input type="file" name="main_media" accept="image/*" class="form-control" id="init_participant_photo">
+                </div>
+                <div class="mb-3 card p-2 bg-dark text-light" style="background-color: #666666;">
+                    <label for="init_surname" class="form-label">Введите вашу фамилию</label>
+                    <input type="text" name="surname" required class="form-control" id="init_surname" aria-describedby="init_surname_help">
+                    <div id="init_surname_help" class="form-text">Ваше фамилия может использоваться для формирования и отправки грамот за оценивание работ участников.</div>
+                </div>
+                <div class="mb-3 card p-2">
+                    <label for="init_name" class="form-label">Введите ваше имя</label>
+                    <input type="text" name="name" required class="form-control" id="init_name" aria-describedby="init_name_help">
+                    <div id="init_name_help" class="form-text">Ваше имя может использоваться для формирования и отправки грамот за оценивание работ участников.</div>
+                </div>
+                <div class="mb-3 card p-2 bg-dark text-light" style="background-color: #666666;">
+                    <label for="init_second_name" class="form-label">Введите ваше отчество</label>
+                    <input type="text" name="second_name" required class="form-control" id="init_second_name" aria-describedby="init_second_name_help">
+                    <div id="init_second_name_help" class="form-text">Ваше отчество может использоваться для формирования и отправки грамот за оценивание работ участников.</div>
+                </div>
+                <div class="mb-3 card p-2">
+                    <div class="row justify-content-center align-items-center g-2" id="init_district_row">
+                        <div class="col">
+                            <div class="mb-3">
+                                <label for="init_district" class="form-label">Выберите город/район/округ, где находится ваша школа</label>
+                                <select
+                                    required    
+                                    class="form-select form-select-lg"
+                                    name="district"
+                                    id="init_district"
+                                >
+                                <option>Выберите район/округ/город:</option>
+                                    <optgroup label="Городские округа">
+                                        <option value="город Краснодар">город Краснодар</option>
+                                        <option value="город Армавир">город Армавир</option>
+                                        <option value="город-курорт Геленджик">город-курорт Геленджик</option>
+                                        <option value="город Новороссийск">город Новороссийск</option>
+                                        <option value="город-курорт Сочи">город-курорт Сочи</option>
+                                        <option value="Сириус">Сириус</option>
+                                    </optgroup>
+                                    <optgroup label="муниципальные районы">
+                                        <option value="Абинский район">Абинский район</option>
+                                        <option value="Апшеронский район">Апшеронский район</option>
+                                        <option value="Белоглинский район">Белоглинский район</option>
+                                        <option value="Белореченский район">Белореченский район</option>
+                                        <option value="Брюховецкий район">Брюховецкий район</option>
+                                        <option value="Выселковский район">Выселковский район</option>
+                                        <option value="Гулькевичский район">Гулькевичский район</option>
+                                        <option value="Динской район">Динской район</option>
+                                        <option value="Ейский район">Ейский район</option>
+                                        <option value="Кавказский район">Кавказский район</option>
+                                        <option value="Калининский район">Калининский район</option>
+                                        <option value="Каневской район">Каневской район</option>
+                                        <option value="Кореновский район">Кореновский район</option>
+                                        <option value="Красноармейский район">Красноармейский район</option>
+                                        <option value="Крыловский район">Крыловский район</option>
+                                        <option value="Крымский район">Крымский район</option>
+                                        <option value="Курганинский район">Курганинский район</option>
+                                        <option value="Кущёвский район">Кущёвский район</option>
+                                        <option value="Лабинский район">Лабинский район</option>
+                                        <option value="Ленинградский район">Ленинградский район</option>
+                                        <option value="Мостовский район">Мостовский район</option>
+                                        <option value="Новокубанский район">Новокубанский район</option>
+                                        <option value="Новопокровский район">Новопокровский район</option>
+                                        <option value="Отрадненский район">Отрадненский район</option>
+                                        <option value="Павловский район">Павловский район</option>
+                                        <option value="Северский район">Северский район</option>
+                                        <option value="Славянский район">Славянский район</option>
+                                        <option value="Староминский район">Староминский район</option>
+                                        <option value="Тбилисский район">Тбилисский район</option>
+                                        <option value="Темрюкский район">Темрюкский район</option>
+                                        <option value="Тимашевский район">Тимашевский район</option>
+                                        <option value="Туапсинский муниципальный округ">Туапсинский муниципальный округ</option>
+                                        <option value="Тихорецкий район">Тихорецкий район</option>
+                                        <option value="Успенский район">Успенский район</option>
+                                        <option value="Усть-Лабинский район">Усть-Лабинский район</option>
+                                        <option value="Щербиновский район">Щербиновский район</option>
+                                    </optgroup>
+                                    <optgroup label="Муниципальные округа">
+                                        <option value="город Горячий Ключ">Горячий Ключ</option>
+                                        <option value="муниципальный округ Анапа">муниципальный округ Анапа</option>
+                                        <option value="Приморско-Ахтарский муниципальный округ">Приморско-Ахтарский муниципальный округ</option>
+                                    </optgroup>
+                                </select>
+                                <small>Если вашей школы нет в этом списке, то обратитесь к своему классному руководителю! Ваша школа должна сначала зарегистрироваться для того, чтобы ученики/ученицы от вашей школы могли участвовать в нашем конкурсе!</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3 card p-2 bg-dark text-light" style="background-color: #666666;">
+                    <label for="init_class_number" class="form-label">В каком классе вы учитесь?</label>
+                    <input type="number" min="1" max="11" name="class_number" required class="form-control" id="init_class_number">
+                </div>
+                <div class="mb-3 card p-2">
+                    <label for="init_age" class="form-label">Сколько вам лет?</label>
+                    <input type="number" min="6" max="18" name="age" required class="form-control" id="init_age">
+                </div>
+                <div class="public-light mt-3 mb-2">
+                    <h2 class="text-center">Произведение участника:</h2>
+                </div>
+                <div class="mb-3 card p-2">
+                    <label for="init_title" class="form-label">Введите название вашего произведения</label>
+                    <input type="text" name="title" required class="form-control" id="init_title">
+                </div>
+                <div class="mb-3 card p-2 bg-dark text-light" style="background-color: #666666;">
+                    <div class="row justify-content-center align-items-center g-2" id="init_nomination_row">
+                        <div class="col">
+                            <div class="mb-3">
+                                <label for="init_nomination" class="form-label">Номинации, в которых вы можете участвовать</label>
+                                <select
+                                    class="form-select form-select-lg"
+                                    name="nomination"
+                                    id="init_nomination"
+                                    required
+                                >
+                                    <option selected value="Семейная легенда: От сердца к сердцу">«Семейная легенда: От сердца к сердцу»</option>
+                                    <option value="Исторический герой или современник: След в вечности">«Исторический герой или современник: След в вечности»</option>
+                                    <option value="Герою будущего: Письмо через годы">«Герою будущего: Письмо через годы»</option>
+                                    <option value="Письмо на фронт: Спасибо за небо над головой">«Письмо на фронт: Спасибо за небо над головой»</option>
+                                    <option value="Поэтические строки о герое: Ритм души">«Поэтические строки о герое: Ритм души»</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3" id="init_nomination_second_col">
+                            <h4 class="text-center">Семейная легенда: От сердца к сердцу</h4>
+                            <p class="text-center">
+                                <strong>Формат</strong>: Рассказ или эссе (до 7000 знаков).<br><br> Расскажи историю человека из твоей семьи, чья жизнь стала маяком для тебя. Покажи, как его поступки, ценности и традиции повлияли на твой характер и выбор. Включи документы (письма, фото, дневники) и размышления о том, как ты продолжишь его дело. <br><br><strong>Акцент:</strong>Связь поколений, личный пример, диалог с родителями при создании работы.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3 card p-2">
+                    <label for="init_annotation">Аннотация к произведению (можно и одним предложением)</label>
+                    <textarea name="annotation" class="summernote" id="init_annotation" required></textarea>
+                </div>
+                <div class="mb-3 card p-2">
+                    <label for="init_main_text">Введите текст вашего произведения</label>
+                    <textarea name="main_text" class="summernote" id="init_main_text" required></textarea>
+                </div>
+                <div class="public-light mt-3 mb-2">
+                    <h2 class="text-center">Информация о вашем герое:</h2>
+                </div>
+                <div class="mb-3 card p-2 bg-dark text-light" style="background-color: #666666;">
+                    <label for="init_hero_photos" class="form-label">Выберите фотографии вашего героя (до 5 штук)</label>
+                    <input type="file" name="content_medias[]" accept="image/*" multiple required class="form-control" id="init_hero_photos">
+                </div>
+                <div class="mb-3 card p-2">
+                    <label for="init_hero_surname" class="form-label">Введите фамилию вашего героя</label>
+                    <input type="text" name="hero_surname" required class="form-control" id="init_hero_surname">
+                </div>
+                <div class="mb-3 card bg-dark text-light p-2" style="background-color: #666666;">
+                    <label for="init_hero_name" class="form-label">Введите имя вашего героя</label>
+                    <input type="text" name="hero_name" required class="form-control" id="init_hero_name">
+                </div>
+                <div class="mb-3 card p-2">
+                    <label for="init_hero_second_name" class="form-label">Введите отчество вашего</label>
+                    <input type="text" name="hero_second_name" required class="form-control" id="init_hero_second_name">
+                </div>
+                <div class="mb-3 card p-2">
+                    <label for="init_biography_text">Биография вашего героя</label>
+                    <textarea name="hero_biography" class="summernote" id="init_biography_text" required></textarea>
+                </div>
+                <div class="mb-3 card p-2">
+                    <label for="init_birth_death">Годы жизни вашего героя</label>
+                    <textarea name="hero_birth_death" class="summernote" id="init_birth_death" rows="2" cols="40" required></textarea>
+                </div>
+                <button type="submit" class="btn public-light">Отправить аккаунт на модерацию</button>
+            </form>
+        </div>
+        <%- include('./components/account_footer.ejs') %>
+        <script type="module" src="/js/select_init.js"></script>
+    </body>
+</html>

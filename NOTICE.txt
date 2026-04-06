@@ -1,0 +1,3 @@
+We use ejs module, which is under apache 2.0 license. See licenses.txt for license info.
+
+Also we use 'setbigtimeout', which is under ASCL license (). See license text in licenses.txt.

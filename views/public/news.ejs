@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/head.ejs') %>
+        <title>Новости</title>
+    </head>
+    <body>
+        <%- include('./components/navbar.ejs', {page_name: 'news'}) %>
+        <%- include('./components/header.ejs') %>
+        <div class="public-light p-3">
+            <h1 class="text-center">Новости</h1>
+        </div>
+        <div class="container">
+            <br />
+            <% events.forEach(event => { %>
+                <div class="card">
+                    <div class="row justify-content-center align-items-center g-0">
+                        <div class="col-lg-4 text-center">
+                            <% if (event.media.path) { %>
+                                <img src="<%= event.media.path %>" class="img-fluid rounded" alt="<%= event.title %>">
+                            <% } else{ %>
+                                <img src="/medias/icons/icon.jpeg" class="img-fluid rounded" alt="<%= event.title %>">
+                            <% } %>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="card-body">
+                                <h4 class="text-center pt-5"><%= event.title %></h4>
+                                <hr />
+                                <div>
+                                    <%- event.annotation %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="row justify-content-center align-items-center g-2">
+                            <div class="col-7 ps-2">
+                                <a class="btn public-light" href="/news/event?id=<%= event.id %>" role="button">Посмотреть статью</a>
+                            </div>
+                            <div class="col-5 text-end pe-2">
+                                <h6><strong><%= event.publication_date %></strong></h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br />
+            <% }) %>
+        </div>
+        <%- include('./components/pagination.ejs',{
+            page_number,
+            route: '/news',
+            other_query_params_str: other_query_params,
+            page_count
+        }) %>
+    </body>
+    <%- include('./components/footer.ejs') %>
+</html>

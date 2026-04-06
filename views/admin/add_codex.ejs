@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Страница добавления нового высказывания</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs', {page_name: 'codex'}) %>
+        <h1 class="text-center">Страница добавления нового высказывания</h1>
+        <div class="container">
+            <div class="card">
+                <div class="card-body">
+                    <form action="/accounts/admin/add_codex" enctype="multipart/form-data" method="post">
+                        <div class="mb-3">
+                            <label for="add_media" class="form-label">Выберите изображение (дополнительно):</label>
+                            <input type="file" accept="image/*" class="form-control" name="media" id="add_media" />
+                        </div>
+                        <div class="mb-3">
+                            <label for="add_text" class="form-label">Текст</label>
+                            <textarea class="summernote" name="main_text" id="add_text" required ></textarea>
+                        </div>
+                        <button type="submit" class="btn public-light">
+                            Добавить новое высказывание
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <%- include('./components/account_footer.ejs') %>
+    </body>
+</html>

@@ -1,0 +1,73 @@
+<% 
+    var resultOtherQueryParams = '';
+
+    if(other_query_params_str){
+        resultOtherQueryParams = '&' + other_query_params_str;
+    }
+
+    if(page_count > 1){
+%>
+
+<div class="d-none d-md-block">
+    <nav aria-label="Page navigation">
+        <ul class="pagination nav-fill justify-content-center">
+            <li class="page-item <% if (page_number == 1) { %>disabled<% } %>">
+                <a class="page-link" href="<%= route %>?page_number=1<%= resultOtherQueryParams %>" aria-label="Первая">
+                    <span aria-hidden="true">Первая</span>
+                </a>
+            </li>
+            <li class="page-item <% if (page_number == 1) { %> disabled<% } %>">
+                <a class="page-link" href="<%= route %>?page_number=<%= (page_number - 1) %><%= resultOtherQueryParams %>" aria-label="Предыдущий">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+            <% for( let index = 1; index <= page_count; index++ ) { %>
+                <% if (((page_count > 7) && ((page_number - index >= - 3) && (page_number - index <= 3 ))) || (page_count <= 7)) { %>
+                    <li class="page-item <% if (index == page_number) { %>
+                        disabled
+                    <% }else{ %> active<% } %>" aria-current="page">
+                        <a class="page-link" href="<%= route %>?page_number=<%= index %><%= resultOtherQueryParams %>"><%= index %></a>
+                    </li>
+                <% } %>
+            <% } %>
+            <li class="page-item <% if (page_number == page_count) { %>
+                disabled
+            <% } %>">
+                <a class="page-link" href="<%= route %>?page_number=<%= ((page_number - 1) + 2) %><%= resultOtherQueryParams %>" aria-label="Следующий">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+            <li class="page-item <% if (page_number == page_count) { %>disabled<% } %>">
+                <a class="page-link" href="<%= route %>?page_number=<%= page_count %><%= resultOtherQueryParams %>" aria-label="Последняя">
+                    <span aria-hidden="true">Последняя</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</div>
+<div class="d-sm-block d-md-none">
+    <nav aria-label="Page navigation">
+        <ul class="pagination nav-fill justify-content-center">
+            <li class="page-item <% if (page_number == 1) { %>disabled<% } %>">
+                <a class="page-link" href="<%= route %>?page_number=<%= (page_number - 1) %><%= resultOtherQueryParams %>" aria-label="Предыдущий">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+            <% for( let index = 1; index <= page_count; index++ ) { %>
+                <% if (((page_count > 5) && ((page_number - index >= - 2) && (page_number - index <= 2 ))) || (page_count <= 5)) { %>
+                    <li class="page-item <% if (index == page_number) { %>
+                        disabled
+                    <% }else{ %> active<% } %>" aria-current="page">
+                        <a class="page-link" href="<%= route %>?page_number=<%= index %><%= resultOtherQueryParams %>"><%= index %></a>
+                    </li>
+                <% } %>
+            <% } %>
+            <li class="page-item <% if (page_number == page_count) { %>disabled<% } %>">
+                <a class="page-link" href="<%= route %>?page_number=<%= ((page_number - 1) + 2) %><%= resultOtherQueryParams %>" aria-label="Следующий">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</div>
+<% } %>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Аккаунт образовательной организации</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs', {page_name: 'unverified_works'}) %>
+        <div class="container">
+            <% if (status == 'ok') { %>
+            <div class="card public-light">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } else if(status == 'error'){ %>
+            <div class="card text-white  bg-danger">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <div class="container">
+            <div class="card">
+                <div class="card-body">
+                    <h1 class="text-center">Проверьте информацию об участнике</h1>
+                    <ol class="list-group list-group-numbered">
+                        <li class="list-group-item">Информацию о произведении</li>
+                        <li class="list-group-item">Личную информацию об участнике</li>
+                        <li class="list-group-item">Информацию о герое участника</li>
+                    </ol>
+                </div>
+            </div>
+            <hr />
+            <div class="card text-start">
+                <% if (participant.medias.contentMedias) { %>
+                    <img class="card-img-top" src="<%= participant.medias.contentMedias[0].path %>" style="max-width: 80vw; height: 50vh; object-fit: contain;" alt="<%= participant.title %>" />
+                <% } else{ %>
+                    <div class="border p-5">
+                        <h1>Нет фото</h1>
+                    </div>
+                <% } %>
+                <div class="card-body">
+                    <h3 class="card-title"><%= participant.title %></h3>
+                    <div class="card-text">
+                        <h5><strong>Номинация: <%= participant.nomination %></strong></h5>
+                        <h5><strong>Аннотация:</strong></h5>
+                        <%- participant.annotation %>
+                        <hr />
+                        <h5><strong>Основной текст:</strong></h5>
+                        <%- participant.main_text %>
+                    </div>
+                </div>
+                <a class="btn btn-info" data-bs-toggle="offcanvas" href="#offcanvasParticipantInfo" role="button" aria-controls="offcanvasParticipantInfo">
+                    Информация об участнике
+                </a>
+                <br />
+                <a class="btn btn-info" data-bs-toggle="offcanvas" href="#offcanvasHeroInfo" role="button" aria-controls="offcanvasHeroInfo">
+                    Информация о герое
+                </a>
+                <br />
+                <div class="card-footer text-body-secondary">
+                    Автор: <%= participant.surname + " " + participant.name + " " + participant.second_name %>
+                </div>
+            </div>
+        </div>
+        <br />
+        <hr />
+        <br />
+        <div class="container">
+            <div class="row justify-content-center align-items-center g-2">
+                <div class="col">
+                    <div class="card border-danger">
+                        <div class="card-body">
+                            <h4 class="card-title">
+                                <div class="d-flex justify-content-center align-items-center">
+                                    <div class="me-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-envelope-at-fill" viewBox="0 0 16 16">
+                                            <path d="M2 2A2 2 0 0 0 .05 3.555L8 8.414l7.95-4.859A2 2 0 0 0 14 2zm-2 9.8V4.698l5.803 3.546zm6.761-2.97-6.57 4.026A2 2 0 0 0 2 14h6.256A4.5 4.5 0 0 1 8 12.5a4.49 4.49 0 0 1 1.606-3.446l-.367-.225L8 9.586zM16 9.671V4.697l-5.803 3.546.338.208A4.5 4.5 0 0 1 12.5 8c1.414 0 2.675.652 3.5 1.671"/>
+                                            <path d="M15.834 12.244c0 1.168-.577 2.025-1.587 2.025-.503 0-1.002-.228-1.12-.648h-.043c-.118.416-.543.643-1.015.643-.77 0-1.259-.542-1.259-1.434v-.529c0-.844.481-1.4 1.26-1.4.585 0 .87.333.953.63h.03v-.568h.905v2.19c0 .272.18.42.411.42.315 0 .639-.415.639-1.39v-.118c0-1.277-.95-2.326-2.484-2.326h-.04c-1.582 0-2.64 1.067-2.64 2.724v.157c0 1.867 1.237 2.654 2.57 2.654h.045c.507 0 .935-.07 1.18-.18v.731c-.219.1-.643.175-1.237.175h-.044C10.438 16 9 14.82 9 12.646v-.214C9 10.36 10.421 9 12.485 9h.035c2.12 0 3.314 1.43 3.314 3.034zm-4.04.21v.227c0 .586.227.8.581.8.31 0 .564-.17.564-.743v-.367c0-.516-.275-.708-.572-.708-.346 0-.573.245-.573.791"/>
+                                        </svg>
+                                    </div>
+                                    <%= participant.email %>
+                                </div>
+                            </h4>
+                            <p class="card-body">
+                                Вы можете написать участнику на электронную почту, чтобы он внес изменения в своем личном кабинете
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col text-center">
+                    <form action="/accounts/organization/verify" method="post" enctype="multipart/form-data">
+                        <input type="hidden" value="<%= participant.id %>" name="participant_id" />
+                        <button type="submit" class="btn btn-success">
+                            Отметить аккаунт участника, как проверенный
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="offcanvas offcanvas-start w-100" tabindex="-1" id="offcanvasParticipantInfo" aria-labelledby="offcanvasParticipantInfoLabel">
+                <div class="offcanvas-header bg-dark text-light">
+                  <h5 class="offcanvas-title" id="offcanvasParticipantInfoLabel">Информация об участнике</h5>
+                  <button type="button" class="btn-close bg-light" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <div class="container">
+                        <div class="row justify-content-center align-items-center g-2">
+                            <div class="col">
+                                <% if (participant.medias.mainMedia.path) { %>
+                                    <img
+                                        src="<%= participant.medias.mainMedia.path %>"
+                                        class="img-fluid rounded-top"
+                                        alt="<%= participant.title %>"
+                                    />
+                                <% } else{ %>
+                                    <img src="/medias/icons/icon.jpeg" style="max-width: 70vw; height: 50vh; object-fit: contain;" alt="<%= participant.hero_name %>">
+                                <% } %>
+                            </div>
+                            <div class="col">
+                                <ul class="list-group">
+                                    <li class="list-group-item">ФИО: <%= participant.surname %> <%= participant.name %> <%= participant.second_name %></li>
+                                    <li class="list-group-item">Возраст: <%= participant.age %></li>
+                                    <li class="list-group-item">Класс: <%= participant.class_number %></li>
+                                    <li class="list-group-item">Школа: <%= organization.district + ', ' + organization.settlement + ', ' + organization.organization_name %></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="offcanvas offcanvas-start w-100" tabindex="-1" id="offcanvasHeroInfo" aria-labelledby="offcanvasHeroInfoLabel">
+                <div class="offcanvas-header bg-dark text-light">
+                  <h5 class="offcanvas-title" id="offcanvasHeroInfoLabel">Информация о герое участника</h5>
+                  <button type="button" class="btn-close bg-light" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <div class="container">
+                        <% if (participant.medias.contentMedias) { %>
+                                                 <!-- -------------     Carousel start ---------------------- -->
+                        <div id="carouselCaptions" class="carousel slide">
+                            <div class="carousel-indicators card flex-row" style="background-color: rgba(0, 16, 68, 0.114);">
+                            <% for( let index = 0; index < participant.medias.contentMedias.length; index++ ) { %>
+                                <button type="button" data-bs-target="#carouselCaptions" data-bs-slide-to="<%= index %>" aria-label="<%= (index + 1) %>" <% if (index == 0) { %>class="active" aria-current="true" <% } %>></button>
+                            <% } %>
+                            </div>
+                            <div class="carousel-inner">
+                            <% for( let index = 0; index < participant.medias.contentMedias.length; index++ ) { %>
+                            <div class="carousel-item text-center <% if (index == 0) { %>active<% } %>">
+                                <img src="<%= participant.medias.contentMedias[index].path %>" style="max-width: 70vw; height: 50vh; object-fit: contain;" alt="<%= participant.hero_name %>">
+                            </div>
+                            <% } %>
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carouselCaptions" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon card" style="background-color: rgba(0, 16, 68, 0.114);" aria-hidden="true"></span>
+                            <span class="visually-hidden">Предыдущий</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#carouselCaptions" data-bs-slide="next">
+                            <span class="carousel-control-next-icon card" style="background-color: rgba(0, 16, 68, 0.114);" aria-hidden="true"></span>
+                            <span class="visually-hidden">Следующий</span>
+                            </button>
+                        </div>
+                        <!-- --------------    Carousel end ----------------------- -->
+                        <% } else { %>
+                            <img src="/medias/icons/icon.jpeg" style="max-width: 70vw; height: 50vh; object-fit: contain;" alt="<%= participant.hero_name %>">
+                        <% } %>
+                    </div>
+                    <div class="container text-center">
+                        <div class="card">
+                            <div class="card-body">
+                                <ul class="list-group">
+                                    <li class="list-group-item">ФИО героя: <%= participant.hero_name + ' ' + participant.hero_surname + ' ' + participant.hero_second_name %></li>
+                                    <li class="list-group-item"><%- participant.hero_birth_death %></li>
+                                </ul>
+                                <div class="card-text text-start">
+                                    <%- participant.hero_biography %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br />
+        <br />
+    </body>
+    <%- include('./components/account_footer.ejs') %>
+</html>

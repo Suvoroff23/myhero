@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Инициализация аккаунта участника</title>
+    </head>
+    <body>
+        <div class="container">
+            <% if (status == 'ok') { %>
+            <div class="card public-light">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } else if(status == 'error'){ %>
+            <div class="card text-white  bg-danger">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <%- include('./components/account_navbar.ejs', {page_name: 'account'}) %>
+        <% if (!verified) { %>
+            <div class="container">                
+                <div class="bg-dark text-light card p-4 mb-3 mt-4">
+                    <p class="mb-4">
+                        На данный момент ваш аккаунт не прошел проверку. Если вам пришли какие-то замечания на вашу почту от администратора платформы или вашей образовательной организации, то вы можете внести изменения в вашу работу, ваши данные и т.д. на данной странице. Если вам на почту никаких писем не приходило, то дождитесь, когда проверят вашу работу.
+                    </p>
+                    <h4 class="text-center text-warning">Ваше произведение будет доступно для голосования и просмотра после проверки представителями вашей школы, которую вы указали в анкете автора.</h4>
+                </div>
+                <div class="public-light mb-3">
+                    <h2 class="text-center">Информация об участнике:</h2>
+                </div>
+                <form class="card p-2 mb-3" method="post" enctype="multipart/form-data" action="/accounts/participant/account/update/main_media">
+                    <% if (participant.medias.mainMedia.path) { %>
+                        <div class="text-center">
+                            <img src="<%= participant.medias.mainMedia.path %>" style="max-width: 80vw; height: 50vh; object-fit: contain;" />
+                        </div>
+                    <% } else{ %>
+                        <div class="text-center">
+                            <img
+                                src="/medias/icons/icon.jpeg"
+                                class="img-fluid rounded-top"
+                                style="max-width: 80vw; height: 50vh; object-fit: contain;"
+                                alt="<%= participant.title %>"
+                            />
+                        </div>
+                    <% } %>
+                    <div class="mb-3">
+                        <label for="update_participant_photo" class="form-label">Выберите вашу фотографию</label>
+                        <input type="file" name="main_media" accept="image/*" required class="form-control" id="update_participant_photo">
+                    </div>
+                    <button type="submit" class="btn public-light">Изменить фотографию</button>
+                </form>
+                <form class="bg-dark text-light card p-2 mb-3" method="post" enctype="multipart/form-data" action="/accounts/participant/account/update/name">
+                    <h5>Ваше имя: <%= participant.name %></h5>
+                    <div class="mb-3">
+                        <label for="update_name" class="form-label">Введите ваше имя</label>
+                        <input type="text" name="name" required class="form-control" id="update_name" aria-describedby="update_name_help">
+                        <div id="update_name_help" class="form-text">Ваше имя может использоваться для формирования и отправки грамот за оценивание работ участников.</div>
+                    </div>
+                    <button type="submit" class="btn public-light">Изменить имя</button>
+                </form>
+                <form class="card p-2 mb-3" method="post" enctype="multipart/form-data" action="/accounts/participant/account/update/surname">
+                    <h5>Ваша фамилия: <%= participant.surname %></h5>
+                    <div class="mb-3">
+                        <label for="update_surname" class="form-label">Введите вашу фамилию</label>
+                        <input type="text" name="surname" required class="form-control" id="update_surname" aria-describedby="update_surname_help">
+                        <div id="update_surname_help" class="form-text">Ваше фамилия может использоваться для формирования и отправки грамот за оценивание работ участников.</div>
+                    </div>
+                    <button type="submit" class="btn public-light">Изменить фамилию</button>
+                </form>
+                <form class="bg-dark text-light card p-2 mb-3" method="post" enctype="multipart/form-data" action="/accounts/participant/account/update/second_name">
+                    <h5>Ваша отчество: <%= participant.second_name %></h5>
+                    <div class="mb-3">
+                        <label for="update_second_name" class="form-label">Введите ваше отчество</label>
+                        <input type="text" name="second_name" required class="form-control" id="update_second_name" aria-describedby="update_second_name_help">
+                        <div id="update_second_name_help" class="form-text">Ваше отчество может использоваться для формирования и отправки грамот за оценивание работ участников.</div>
+                    </div>
+                    <button type="submit" class="btn public-light">Изменить отчество</button>
+                </form>
+                <div class="card p-2 mb-3">
+                    <h5>Ваша город/район/округ: <%= organization.district + '/' + organization.settlement + '/' + organization.organization_name %></h5>
+                    <div class="row justify-content-center align-items-center g-2" id="update_district_row">
+                        <div class="col">
+                            <div class="mb-3">
+                                <label for="update_district" class="form-label">Выберите город/район/округ, где находится ваша школа</label>
+                                <select
+                                    class="form-select form-select-lg"
+                                    name="district"
+                                    id="update_district"
+                                >
+                                    <option selected value="false">Выберите район/округ/город:</option>
+                                    <optgroup label="Городские округа">
+                                        <option value="город Краснодар">город Краснодар</option>
+                                        <option value="город Армавир">город Армавир</option>
+                                        <option value="город-курорт Геленджик">город-курорт Геленджик</option>
+                                        <option value="город Новороссийск">город Новороссийск</option>
+                                        <option value="город-курорт Сочи">город-курорт Сочи</option>
+                                        <option value="Сириус">Сириус</option>
+                                    </optgroup>
+                                    <optgroup label="муниципальные районы">
+                                        <option value="Абинский район">Абинский район</option>
+                                        <option value="Апшеронский район">Апшеронский район</option>
+                                        <option value="Белоглинский район">Белоглинский район</option>
+                                        <option value="Белореченский район">Белореченский район</option>
+                                        <option value="Брюховецкий район">Брюховецкий район</option>
+                                        <option value="Выселковский район">Выселковский район</option>
+                                        <option value="Гулькевичский район">Гулькевичский район</option>
+                                        <option value="Динской район">Динской район</option>
+                                        <option value="Ейский район">Ейский район</option>
+                                        <option value="Кавказский район">Кавказский район</option>
+                                        <option value="Калининский район">Калининский район</option>
+                                        <option value="Каневской район">Каневской район</option>
+                                        <option value="Кореновский район">Кореновский район</option>
+                                        <option value="Красноармейский район">Красноармейский район</option>
+                                        <option value="Крыловский район">Крыловский район</option>
+                                        <option value="Крымский район">Крымский район</option>
+                                        <option value="Курганинский район">Курганинский район</option>
+                                        <option value="Кущёвский район">Кущёвский район</option>
+                                        <option value="Лабинский район">Лабинский район</option>
+                                        <option value="Ленинградский район">Ленинградский район</option>
+                                        <option value="Мостовский район">Мостовский район</option>
+                                        <option value="Новокубанский район">Новокубанский район</option>
+                                        <option value="Новопокровский район">Новопокровский район</option>
+                                        <option value="Отрадненский район">Отрадненский район</option>
+                                        <option value="Павловский район">Павловский район</option>
+                                        <option value="Северский район">Северский район</option>
+                                        <option value="Славянский район">Славянский район</option>
+                                        <option value="Староминский район">Староминский район</option>
+                                        <option value="Тбилисский район">Тбилисский район</option>
+                                        <option value="Темрюкский район">Темрюкский район</option>
+                                        <option value="Тимашевский район">Тимашевский район</option>
+                                        <option value="Туапсинский муниципальный округ">Туапсинский муниципальный округ</option>
+                                        <option value="Тихорецкий район">Тихорецкий район</option>
+                                        <option value="Успенский район">Успенский район</option>
+                                        <option value="Усть-Лабинский район">Усть-Лабинский район</option>
+                                        <option value="Щербиновский район">Щербиновский район</option>
+                                    </optgroup>
+                                    <optgroup label="Муниципальные округа">
+                                        <option value="город Горячий Ключ">Горячий Ключ</option>
+                                        <option value="муниципальный округ Анапа">муниципальный округ Анапа</option>
+                                        <option value="Приморско-Ахтарский муниципальный округ">Приморско-Ахтарский муниципальный округ</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <form class="bg-dark text-light card p-2 mb-3" method="post" enctype="multipart/form-data" action="/accounts/participant/account/update/class_number">
+                    <h5>Ваш класс: <%= participant.class_number %></h5>
+                    <div class="mb-3">
+                        <label for="update_class_number" class="form-label">В каком классе вы учитесь?</label>
+                        <input type="number" min="1" max="11" name="class_number" required class="form-control" id="update_class_number">
+                    </div>
+                    <button type="submit" class="btn public-light">Изменить указанный класс</button>
+                </form>
+                <form class="card p-2 mb-3" method="post" enctype="multipart/form-data" action="/accounts/participant/account/update/age">
+                    <h5>Ваш возраст: <%= participant.age %></h5>
+                    <div class="mb-3">
+                        <label for="update_age" class="form-label">Сколько вам лет?</label>
+                        <input type="number" min="6" max="18" name="age" required class="form-control" id="update_age">
+                    </div>
+                    <button type="submit" class="btn public-light">Изменить указанный возраст</button>
+                </form>
+                <div class="public-light p-3 mb-3">
+                    <h2 class="text-center">Произведение участника:</h2>
+                </div>
+                <form class="card p-2 mb-3" method="post" enctype="multipart/form-data" action="/accounts/participant/account/update/title">
+                    <h5>Название вашего произведения: <%= participant.title %></h5>
+                    <div class="mb-3">
+                        <label for="update_title" class="form-label">Введите название вашего произведения</label>
+                        <input type="text" name="title" required class="form-control" id="update_title">
+                    </div>
+                    <button type="submit" class="btn public-light">Изменить название произведения</button>
+                </form>
+                <form class="bg-dark text-light card p-2 mb-3" method="post" enctype="multipart/form-data" action="/accounts/participant/account/update/nomination">
+                    <h5>Номинация вашего произведения: <%= participant.nomination %></h5>
+                    <div class="mb-3">
+                        <div class="row justify-content-center align-items-center g-2" id="update_nomination_row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label for="update_nomination" class="form-label">Номинации, в которых вы можете участвовать</label>
+                                    <select
+                                        class="form-select form-select-lg"
+                                        name="nomination"
+                                        id="update_nomination"
+                                        required
+                                    >
+                                        <option value="Семейная легенда: От сердца к сердцу">«Семейная легенда: От сердца к сердцу»</option>
+                                        <option value="Исторический герой или современник: След в вечности">«Исторический герой или современник: След в вечности»</option>
+                                        <option value="Герою будущего: Письмо через годы">«Герою будущего: Письмо через годы»</option>
+                                        <option value="Письмо на фронт: Спасибо за небо над головой">«Письмо на фронт: Спасибо за небо над головой»</option>
+                                        <option value="Поэтические строки о герое: Ритм души">«Поэтические строки о герое: Ритм души»</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn public-light">Изменить номинацию, в которой вы хотите участвовать</button>
+                </form>
+                <form class="card p-2 mb-3" method="post" enctype="multipart/form-data" action="/accounts/participant/account/update/annotation">
+                    <h5>Аннотация вашего произведения:</h5>
+                    <div>
+                        <%- participant.annotation %>
+                    </div>
+                    <div class="mb-3">
+                        <label for="update_annotation">Аннотация к произведению (можно и одним предложением)</label>
+                        <textarea name="annotation" class="summernote" id="update_annotation" required></textarea>
+                    </div>
+                    <button type="submit" class="btn public-light">Изменить аннотацию произведения</button>
+                </form>
+                <form class="card p-2 mb-3" method="post" enctype="multipart/form-data" action="/accounts/participant/account/update/main_text">
+                    <h5>Текст вашего произведения: </h5>
+                    <div>
+                        <%- participant.main_text %>
+                    </div>
+                    <div class="mb-3">
+                        <label for="update_main_text">Введите текст вашего произведения</label>
+                        <textarea name="main_text" class="summernote" id="update_main_text" required></textarea>
+                    </div>
+                    <button type="submit" class="btn public-light">Изменить главный текст</button>
+                </form>
+                <div class="public-light p-4 mt-3 mb-3">
+                    <h2 class="text-center">Информация о вашем герое:</h2>
+                </div>
+                <div class="card p-2 mb-3">
+                    <% if (participant.medias.contentMedias) { %>
+                    <!-- -------------     Carousel start ---------------------- -->
+                    <div id="carouselCaptions" class="carousel slide">
+                        <div class="carousel-indicators card flex-row" style="background-color: rgba(0, 16, 68, 0.114);">
+                        <% for( let index = 0; index < participant.medias.contentMedias.length; index++ ) { %>
+                            <button type="button"  data-bs-target="#carouselCaptions" data-bs-slide-to="<%= index %>" aria-label="<%= (index + 1) %>" <% if (index == 0) { %>class="active" aria-current="true" <% } %>></button>
+                        <% } %>
+                        </div>
+                        <div class="carousel-inner">
+                        <% for( let index = 0; index < participant.medias.contentMedias.length; index++ ) { %>
+                        <div class="carousel-item text-center <% if (index == 0) { %>active<% } %>">
+                            <img src="<%= participant.medias.contentMedias[index].path %>" style="max-width: 70vw; height: 50vh; object-fit: contain;" alt="<%= participant.hero_name %>">
+                        </div>
+                        <% } %>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselCaptions" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon card" style="background-color: rgba(0, 16, 68, 0.114);" aria-hidden="true"></span>
+                        <span class="visually-hidden">Предыдущий</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselCaptions" data-bs-slide="next">
+                        <span class="carousel-control-next-icon card" style="background-color: rgba(0, 16, 68, 0.114);" aria-hidden="true"></span>
+                        <span class="visually-hidden">Следующий</span>
+                        </button>
+                    </div>
+                    <!-- --------------    Carousel end ----------------------- -->
+                    <% } else{ %>
+                        <div class="border text-center">
+                            <img
+                                src="/medias/icons/icon.jpeg"
+                                class="img-fluid rounded-top"
+                                style="max-width: 80vw; height: 50vh; object-fit: contain;"
+                                alt="<%= participant.title %>"
+                            />
+                        </div>
+                    <% } %>
+                </div>
+                <form class="bg-dark text-light card p-2 mb-3" method="post" enctype="multipart/form-data" action="/accounts/participant/account/update/content_medias">
+                    <div class="mb-3">
+                        <label for="update_hero_photos" class="form-label">Выберите фотографии вашего героя (до 5 штук)</label>
+                        <input type="file" name="content_medias[]" accept="image/*" multiple required class="form-control" id="update_hero_photos">
+                    </div>
+                    <button type="submit" class="btn public-light">Изменить фото вашего героя</button>
+                </form>
+                <form class="card p-2 mb-3" method="post" enctype="multipart/form-data" action="/accounts/participant/account/update/hero_name">
+                    <h5>Имя вашего героя: <%= participant.hero_name %></h5>
+                    <div class="mb-3">
+                        <label for="update_hero_name" class="form-label">Введите ваше имя</label>
+                        <input type="text" name="hero_name" required class="form-control" id="update_hero_name">
+                    </div>
+                    <button type="submit" class="btn public-light">Изменить имя вашего героя</button>
+                </form>
+                <form class="bg-dark text-light card p-2 mb-3" method="post" enctype="multipart/form-data" action="/accounts/participant/account/update/hero_surname">
+                    <h5>Фамилия вашего героя: <%= participant.hero_surname %></h5>
+                    <div class="mb-3">
+                        <label for="update_hero_surname" class="form-label">Введите вашу фамилию</label>
+                        <input type="text" name="hero_surname" required class="form-control" id="update_hero_surname">
+                    </div>
+                    <button type="submit" class="btn public-light">Изменить фамилию вашего героя</button>
+                </form>
+                <form class="card p-2 mb-3" method="post" enctype="multipart/form-data" action="/accounts/participant/account/update/hero_second_name">
+                    <h5>Отчество вашего героя: <%= participant.hero_second_name %></h5>
+                    <div class="mb-3">
+                        <label for="update_hero_second_name" class="form-label">Введите ваше отчество</label>
+                        <input type="text" name="hero_second_name" required class="form-control" id="update_hero_second_name">
+                    </div>
+                    <button type="submit" class="btn public-light">Изменить фамилию вашего героя</button>
+                </form>
+                <form class="card p-2 mb-3" method="post" enctype="multipart/form-data" action="/accounts/participant/account/update/hero_biography">
+                    <h5>Биография вашего героя:</h5>
+                    <div>
+                        <%- participant.hero_biography %>
+                    </div>
+                    <div class="mb-3">
+                        <label for="update_biography_text">Вы можете изменить биографию вашего героя</label>
+                        <textarea name="hero_biography" class="summernote" id="update_biography_text" required></textarea>
+                    </div>
+                    <button type="submit" class="btn public-light">Изменить биографию вашего героя</button>
+                </form>
+                <form class="card p-2 mb-3" method="post" enctype="multipart/form-data" action="/accounts/participant/account/update/hero_birth_death">
+                    <h5>Годы жизни вашего героя: </h5>
+                    <%- participant.hero_birth_death %>
+                    <div class="mb-3">
+                        <label for="update_birth_death">Изменить годы жизни вашего героя</label>
+                        <textarea name="hero_birth_death" id="update_birth_death" class="summernote" rows="2" cols="40" required></textarea>
+                    </div>
+                    <button type="submit" class="btn public-light">Изменить годы жизни вашего героя</button>
+                </form>
+            </div>
+        <% } else{ %>
+        <div class="card p-4 text-center bg-dark text-success">
+            <h3 >
+                Ваш аккаунт проверен представителями вашей школы!
+            </h3>
+        </div>
+ 	<% if (participant.diploma_path) { %>
+            <div class="container">
+                <div class="text-center"><a href="<%= participant.diploma_path %>" role="button" class="btn btn-success"><h2>скачать диплом</h2></a></div>
+            </div>
+        <hr />
+        <% } %>
+	<div class="container">
+            <% 
+                var stage_status = 'ok';
+                var stage_msg = '';
+
+            if (current_stage == 0){
+
+                stage_msg = 'Голосование пока не началось!'
+
+            } else if(current_stage == - 1){
+
+                stage_status = 'error';
+                stage_msg = 'Конкурс пока не начался! Скоро начнется прием работ участников! Ваша работа уже загружена!'
+
+            } else if(current_stage == 4){
+
+                stage_status = 'error';
+                stage_msg = 'Конкурс закончился!'
+
+            } else if (current_stage == participant.stage) {
+
+                if(current_stage == 1){
+                    stage_msg = 'Вы на Школьного этапе голосования';
+                } else if(current_stage == 2){
+                    stage_msg = 'Вы на Районном этапе голосования!';
+                } else if(current_stage == 3){
+                    stage_msg = 'Вы на Краевом этапе голосования!';
+                }
+
+            } else if(current_stage > participant.stage){
+                if(participant.stage == 1){
+                    stage_status = 'error';
+                    stage_msg = 'Вы не прошли на Районный этап голосования! Вы не победили в Школьном этапе!';
+                } else if(participant.stage == 2){
+                    stage_msg = 'Вы являетесь победителем только на районном этапе! Вы не участвуете в Краевом этапе!';
+                } else if(participant.stage == 3){
+                    stage_msg = 'Вы являетесь победителем нашего конкурса!';
+                }
+            }
+
+            %>
+            <div class="<% if(stage_status == 'ok'){ %>bg-success<% } else if(stage_status == 'error') { %>bg-danger<% } %>">
+                <h1 class="text-center"><%= stage_msg %></h1>
+            </div>
+        </div>
+        <hr />
+        <div class="container">
+            <div class="card text-start">
+                <% if (participant.medias.contentMedias) { %>
+                    <img class="card-img-top" src="<%= participant.medias.contentMedias[0].path %>" style="max-width: 80vw; height: 50vh; object-fit: contain;" alt="<%= participant.title %>" />
+                <% } else{ %>
+                    <div class="text-center">
+                        <img
+                            src="/medias/icons/icon.jpeg"
+                            class="img-fluid rounded-top"
+                            style="max-width: 80vw; height: 50vh; object-fit: contain;"
+                            alt="<%= participant.title %>"
+                        />
+                    </div>
+                <% } %>
+                <div class="card-body">
+                    <h3 class="card-title"><strong><%= participant.title %></strong></h3>
+                    <div class="card-text">
+                        <h5>Номинация: <%= participant.nomination %></h5>
+                        <% 
+                            var participant_rating_msg = '';
+                            if(current_stage == participant.stage){
+
+                                participant_rating_msg = 'Вашу работу ещё оценивают!';
+
+                                if(participant.stage == 1){
+
+                                    participant_rating_msg = 'Вашу работу ещё оценивают!';
+
+                                }else if(participant.stage == 2){
+
+                                    participant_rating_msg = 'Ваша оценка за Школьный этап:';
+
+                                }else if(participant.stage == 3){
+
+                                    participant_rating_msg = 'Ваша оценка за Районный этап:';
+
+                                }
+
+                            } else if(current_stage > participant.stage){
+
+                                if(participant.stage == 1){
+
+                                    participant_rating_msg = 'Ваша оценка за Школьный этап';
+
+                                }else if(participant.stage == 2){
+
+                                    participant_rating_msg = 'Ваша оценка за Районный этап';
+
+                                } else if(participant.stage == 3){
+
+                                    participant_rating_msg = 'Ваша оценка за Краевой этап';
+
+                                }
+
+
+                            } else{
+                            
+                                participant_rating_msg = 'Ещё не начался первый этап голосования!';
+
+                            }
+                        %>
+                        <% if (participant.current_average_rating > 0) { %>
+                            <div>
+                                <h5><%= participant_rating_msg %></h5>
+                                <div class="flex-row" >
+                                    <span style="color: #ffc107;">
+                                    <% for( let index = 0; index < participant.current_average_rating; index++ ) { %>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
+                                            <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                        </svg>
+                                    <% } %>
+                                    </span>
+                                    <% for( let index = 0; index < (10 - participant.current_average_rating); index++ ) { %>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
+                                            <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                        </svg>
+                                    <% } %>
+                                </div>
+                                <h5><%= participant.current_average_rating %> из 10</h5>
+                                <hr />
+                                <h5>Оценка экспертов: <%= participant.experts_average_rating %></h5>
+                                <h5>Оценка народного жюри: <%= participant.folk_average_rating %></h5>
+                                <hr />
+                            </div>
+                        <% } %>
+                        <h5>Аннотация:</h5>
+                        <%- participant.annotation %>
+                        <hr />
+                        <h5>Основной текст:</h5>
+                        <%- participant.main_text %>
+                    </div>
+                </div>
+                <a class="btn btn-info" data-bs-toggle="offcanvas" href="#offcanvasParticipantInfo" role="button" aria-controls="offcanvasParticipantInfo">
+                    Информация об участнике
+                </a>
+                <br />
+                <a class="btn btn-info" data-bs-toggle="offcanvas" href="#offcanvasHeroInfo" role="button" aria-controls="offcanvasHeroInfo">
+                    Информация о герое
+                </a>
+                <br />
+                <div class="card-footer text-body-secondary">
+                    <br />
+                    Автор: <%= participant.surname + " " + participant.name + " " + participant.second_name %>
+                    <br />
+                </div>
+            </div>
+        </div>
+        <br />
+        <br />
+        <br />
+        <div class="offcanvas offcanvas-start w-100" tabindex="-1" id="offcanvasParticipantInfo" aria-labelledby="offcanvasParticipantInfoLabel">
+            <div class="offcanvas-header bg-dark text-light">
+                <h5 class="offcanvas-title" id="offcanvasParticipantInfoLabel">Информация об участнике</h5>
+                <button type="button" class="btn-close bg-light" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <div class="container">
+                    <div class="row justify-content-center align-items-center g-2">
+                        <div class="col">
+                            <% if(participant.medias.mainMedia.path) { %>
+                                <img
+                                    src="<%= participant.medias.mainMedia.path %>"
+                                    class="img-fluid rounded-top"
+                                    style="max-width: 80vw; height: 50vh; object-fit: contain;"
+                                    alt="<%= participant.title %>"
+                                />
+                            <% } else{ %>
+                                <img
+                                    src="/medias/icons/icon.jpeg"
+                                    class="img-fluid rounded-top"
+                                    style="max-width: 80vw; height: 50vh; object-fit: contain;"
+                                    alt="<%= participant.title %>"
+                                />
+                            <% } %>
+                        </div>
+                        <div class="col">
+                            <ul class="list-group">
+                                <li class="list-group-item">ФИО: <%= participant.surname %> <%= participant.name %> <%= participant.second_name %></li>
+                                <li class="list-group-item">Возраст: <%= participant.age %></li>
+                                <li class="list-group-item">Класс: <%= participant.class_number %></li>
+                                <li class="list-group-item">Школа: <%= organization.district + ', ' + organization.settlement + ', ' + organization.organization_name %></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="offcanvas offcanvas-end w-100" tabindex="-1" id="offcanvasHeroInfo" aria-labelledby="offcanvasHeroInfoLabel">
+            <div class="offcanvas-header bg-dark text-light">
+                <h5 class="offcanvas-title" id="offcanvasHeroInfoLabel">Информация о герое участника</h5>
+                <button type="button" class="btn-close bg-light" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <div class="container">
+                    <% if (participant.medias.contentMedias) { %>
+                    <!-- -------------     Carousel start ---------------------- -->
+                    <div id="carouselCaptions" class="carousel slide d-none d-md-block">
+                        <div class="carousel-indicators card flex-row" style="background-color: rgba(0, 16, 68, 0.114);">
+                        <% for( let index = 0; index < participant.medias.contentMedias.length; index++ ) { %>
+                            <button type="button" data-bs-target="#carouselCaptions" data-bs-slide-to="<%= index %>" aria-label="<%= (index + 1) %>" <% if (index == 0) { %>class="active" aria-current="true" <% } %>></button>
+                        <% } %>
+                        </div>
+                        <div class="carousel-inner">
+                        <% for( let index = 0; index < participant.medias.contentMedias.length; index++ ) { %>
+                        <div class="carousel-item text-center <% if (index == 0) { %>active<% } %>">
+                            <img src="<%= participant.medias.contentMedias[index].path %>" style="max-width: 70vw; height: 50vh; object-fit: contain;" alt="<%= participant.hero_name %>">
+                        </div>
+                        <% } %>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselCaptions" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon card" style="background-color: rgba(0, 16, 68, 0.114);" aria-hidden="true"></span>
+                        <span class="visually-hidden">Предыдущий</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselCaptions" data-bs-slide="next">
+                        <span class="carousel-control-next-icon card" style="background-color: rgba(0, 16, 68, 0.114);" aria-hidden="true"></span>
+                        <span class="visually-hidden">Следующий</span>
+                        </button>
+                    </div>
+                    <!-- --------------    Carousel end ----------------------- -->
+                    <% } else{ %>
+                        <div class="text-center">
+                            <img
+                                src="/medias/icons/icon.jpeg"
+                                class="img-fluid rounded-top"
+                                style="max-width: 80vw; height: 50vh; object-fit: contain;"
+                                alt="<%= participant.title %>"
+                            />
+                        </div>
+                    <% } %>
+                </div>
+                <div class="container text-center">
+                    <div class="card">
+                        <div class="card-body">
+                            <ul class="list-group">
+                                <li class="list-group-item">ФИО героя: <%= participant.hero_name + ' ' + participant.hero_surname + ' ' + participant.hero_second_name %></li>
+                                <li class="list-group-item"><%- participant.hero_birth_death %></li>
+                            </ul>
+                            <div class="card-text text-start">
+                                <%- participant.hero_biography %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <% } %>
+        <%- include('./components/account_footer.ejs') %>
+        <script type="module" src="/js/select_update.js"></script>
+    </body>
+</html>

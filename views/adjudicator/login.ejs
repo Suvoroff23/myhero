@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./components/account_head.ejs') %>
+    <title>Вход в аккаунт члена жюри</title>
+</head>
+<body>
+    <% if (authorized) { %>
+        <%- include('./components/account_navbar.ejs', {page_name: 'login'}) %>
+    <% }else { %>
+        <%- include('./components/account_header.ejs') %>
+    <% } %>
+    <h1>Главная панель члена жюри</h1>
+    <div class="container">
+        <% if (status == 'ok') { %>
+        <div class="card text-white  public-light">
+            <div class="card-body">
+                <h4 class="card-title"><%- msg %></h4>
+            </div>
+        </div>
+        <% } else if(status == 'error'){ %>
+        <div class="card text-white  bg-danger">
+            <div class="card-body">
+                <h4 class="card-title"><%- msg %></h4>
+            </div>
+        </div>
+        <% } %>
+    </div>
+    <% if (!authorized) { %>
+        <div class="container">
+            <div class="card text-start p-1">
+                <form action="/accounts/adjudicator/login" method="post" enctype="multipart/form-data">
+                    <label for="log">Логин:</label><br /><br />
+                    <input class="form-control" type="text" name="login" id="log" minlength="1">
+                    <label for="pass">Пароль:</label><br /><br />
+                    <input class="form-control" type="password" name="password" id="pass" minlength="1">
+                    <button
+                        type="submit"
+                        class="btn public-light"
+                    >
+                        Войти
+                    </button>
+                </form>
+                <br />
+                <a class="btn public-light" role="button" href="/accounts/adjudicator/restore_access"><h4 class="text-center">Восстановить пароль</h4></a>
+                <br />
+                <a class="btn public-light" role="button" href="/accounts/adjudicator/start_registration"><h4 class="text-center">Я не регистрировался на платформе</h4></a>
+            </div>
+        </div>
+    <% } %>
+    <% if (authorized) { %>
+        <div class="container">
+            <form action="/accounts/adjudicator/logout" method="post">
+                <button type="submit" class="btn btn-danger">
+                    Выйти с аккаунта
+                </button>
+            </form>
+        </div>
+        <% if (events) { %>
+            <hr />
+            <div class="card public-light text-light">
+                <h3 class="text-center p-2">Сообщения для членов жюри!</h3>
+            </div>
+            <br />
+            <div class="container">
+            <% events.forEach(event => { %>
+                <div class="card">
+                    <% if (event.media.path) { %>
+                        <img class="card-img-top" src="<%= event.media.path %>" style="max-width: 80vw; height: 50vh; object-fit: contain;" alt="<%= event.title %>" />
+                    <% } else{ %>
+                        <img class="card-img-top" src="/medias/icons/icon.jpeg" style="max-width: 80vw; height: 50vh; object-fit: contain;" alt="<%= event.title %>" />
+                    <% } %>
+                    <div class="public-light">
+                        <h4 class="card-title text-center"><%= event.title %></h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-text">
+                            <%- event.main_text %>
+                        </div>
+                    </div>
+                    <div class="card-footer d-flex justify-content-end">
+                        <h5><%= event.publication_date %></h5>
+                    </div>
+                </div>
+                <br />
+            <% }) %>
+            <br />
+            <%- include('./components/pagination.ejs',{
+                page_number,
+                route: '/accounts/participant/login',
+                other_query_params_str: false,
+                page_count
+            }) %>
+            </div>
+        <% } %>
+    <% } %>
+    <%- include('./components/account_footer.ejs') %>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Статистика по организациям</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs', {page_name: 'organizations'}) %>
+        <div class="container">
+            <% if (status == 'ok') { %>
+            <div class="card public-light">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } else if(status == 'error'){ %>
+            <div class="card text-white bg-danger">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } %>
+        </div>
+            <div class="container">
+                <div class="row justify-content-center g-2 align-items-center">
+                    <div class="col-md-4">
+                        <h4 class="text-center">Общая информация:</h4>
+                        <ul class="list-group">
+                            <li class="list-group-item">Всего<% if (verified) { %> верифицированных<% } %> образовательных организаций: <% if (organizations) { %><%= organizations_count %><% } else{ %><%= '0' %><% } %></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-8">
+                        <h4 class="text-center">Поиск организаций:</h4>
+                        <form action="/accounts/admin/organizations" enctype="multipart/form-data" method="post">
+                            <div class="mb-3">
+                                <label for="search_district" class="form-label">Выберите округ / район / город, где расположены организации</label>
+                                <select class="form-select form-select-lg" name="district" id="search_district">
+                                    <option value="false">Без фильтрации</option>
+                                    <optgroup label="Городские округа">
+                                        <option value="город Краснодар">город Краснодар</option>
+                                        <option value="город Армавир">город Армавир</option>
+                                        <option value="город-курорт Геленджик">город-курорт Геленджик</option>
+                                        <option value="город Новороссийск">город Новороссийск</option>
+                                        <option value="город-курорт Сочи">город-курорт Сочи</option>
+                                        <option value="Сириус">Сириус</option>
+                                    </optgroup>
+                                    <optgroup label="муниципальные районы">
+                                        <option value="Абинский район">Абинский район</option>
+                                        <option value="Апшеронский район">Апшеронский район</option>
+                                        <option value="Белоглинский район">Белоглинский район</option>
+                                        <option value="Белореченский район">Белореченский район</option>
+                                        <option value="Брюховецкий район">Брюховецкий район</option>
+                                        <option value="Выселковский район">Выселковский район</option>
+                                        <option value="Гулькевичский район">Гулькевичский район</option>
+                                        <option value="Динской район">Динской район</option>
+                                        <option value="Ейский район">Ейский район</option>
+                                        <option value="Кавказский район">Кавказский район</option>
+                                        <option value="Калининский район">Калининский район</option>
+                                        <option value="Каневской район">Каневской район</option>
+                                        <option value="Кореновский район">Кореновский район</option>
+                                        <option value="Красноармейский район">Красноармейский район</option>
+                                        <option value="Крыловский район">Крыловский район</option>
+                                        <option value="Крымский район">Крымский район</option>
+                                        <option value="Курганинский район">Курганинский район</option>
+                                        <option value="Кущёвский район">Кущёвский район</option>
+                                        <option value="Лабинский район">Лабинский район</option>
+                                        <option value="Ленинградский район">Ленинградский район</option>
+                                        <option value="Мостовский район">Мостовский район</option>
+                                        <option value="Новокубанский район">Новокубанский район</option>
+                                        <option value="Новопокровский район">Новопокровский район</option>
+                                        <option value="Отрадненский район">Отрадненский район</option>
+                                        <option value="Павловский район">Павловский район</option>
+                                        <option value="Северский район">Северский район</option>
+                                        <option value="Славянский район">Славянский район</option>
+                                        <option value="Староминский район">Староминский район</option>
+                                        <option value="Тбилисский район">Тбилисский район</option>
+                                        <option value="Темрюкский район">Темрюкский район</option>
+                                        <option value="Тимашевский район">Тимашевский район</option>
+                                        <option value="Туапсинский муниципальный округ">Туапсинский муниципальный округ</option>
+                                        <option value="Тихорецкий район">Тихорецкий район</option>
+                                        <option value="Успенский район">Успенский район</option>
+                                        <option value="Усть-Лабинский район">Усть-Лабинский район</option>
+                                        <option value="Щербиновский район">Щербиновский район</option>
+                                    </optgroup>
+                                    <optgroup label="Муниципальные округа">
+                                        <option value="город Горячий Ключ">Горячий Ключ</option>
+                                        <option value="муниципальный округ Анапа">муниципальный округ Анапа</option>
+                                        <option value="Приморско-Ахтарский муниципальный округ">Приморско-Ахтарский муниципальный округ</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn public-light">
+                                Отфильтровать
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <hr />
+            <% if (organizations) { %>
+                <% if (organizations.length > 0) { %>
+            <h1 class="text-center">Список организаций</h1>
+            <div class="container">
+                <% organizations.forEach(organization => { %>
+                    <div class="card">
+                        <div class="row">
+                            <div class="col-md-4 d-flex align-items-center justify-content-center">
+                                <% if (organization.media.path) { %>                                 
+                                    <div class="card p-5">
+                                    <img class="card-img-top" src="<%= organization.media.path %>" style="max-width: 80vw; height: 50vh; object-fit: contain;" alt="<%= organization.organization_name %>" />
+                                    </div>
+                                <% } else{ %>
+                                    <div class="card p-5">
+                                        <form action="/accounts/admin/update/organization/logo?id=<%= organization.id %>" method="post" enctype="multipart/form-data">
+                                        <h5 class="text-center">Нет логотипа школы</h5>
+                                            <div class="mb-3">
+                                                <label for="update_organization_logo" class="form-label">Выберите логотип для данной образовательной организации</label>
+                                                <input
+                                                    type="file"
+                                                    class="form-control"
+                                                    name="media"
+                                                    id="update_organization_logo"
+                                                    aria-describedby="updateOrgLogoHelpId"
+                                                    required
+                                                    accept="image/*"
+                                                />
+                                                <div id="updateOrgLogoHelpId" class="form-text">Вы измените логотип образовательной организации на персональной странице организации</div>
+                                            </div>
+                                            <button type="submit" class="btn public-light">
+                                                Изменить логотип
+                                            </button>
+                                        </form>
+                                    </div>
+                                <% } %>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h4 class="card-title"><%= organization.organization_name %></h4>
+                                    <h5>ФИО представителя: <%= organization.surname + ' ' + organization.name + ' ' + organization.second_name %></h5>
+                                    <h5>Электронная почта: <%= organization.email %></h5>
+                                    <h5>Адрес: <%= organization.district + '/' + organization.settlement + '/' + organization.organization_name %></h5>
+                                </div>
+                            </div>
+                        </div>
+                        <hr />
+                        <% if (verified) { %>
+                        <h6 class="text-center p-2">Эта образовательная организация больше не сможет проверять работы участников конкурса (в том числе участники не смогут регистрироваться от этой образовательной организации). Вы сможете снова отметить её как проверенную в разделе "непроверенные организации".</h6>
+                        <form class="text-center pb-2" action="/accounts/admin/change_verification_status/organization" enctype="multipart/form-data" method="post">
+                            <input type="hidden" name="email" value="<%= organization.email %>">
+                            <button type="submit" class="btn btn-danger">
+                                Забанить аккаунт организации
+                            </button>
+                        </form>
+                        <% } else{ %>
+                        <h6 class="text-center p-2">Эта образовательная организация сможет проверять работы участников конкурса (в том числе участники смогут регистрироваться от этой образовательной организации).</h6>
+                        <form class="text-center pb-2" action="/accounts/admin/change_verification_status/organization" enctype="multipart/form-data" method="post">
+                            <input type="hidden" name="email" value="<%= organization.email %>">
+                            <button type="submit" class="btn btn-success">
+                                Отметить как проверенную организацию
+                            </button>
+                        </form>
+                        <% } %>
+                        <br />
+                        <hr />
+                        <br />
+                        <h5 class="text-center">Все данные о данной организации удаляются. Организация не сможет восстановить аккаунт!</h5>
+                        <div class="text-center">
+                            <form action="/accounts/admin/remove_organization" enctype="multipart/form-data" method="post">
+                                <input type="hidden" name="email" value="<%= organization.email %>">
+                                <button
+                                    type="submit"
+                                    class="btn btn-danger"
+                                >
+                                    Удалить организацию
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <br />
+                <% }) %>
+            </div>
+        <% } 
+        } else{ %>
+            <div style="width: 100vw; height: 95vh;" class="d-flex align-items-center justify-content-center">
+                <div class="bg-success text-light" >
+                    <h1 class="text-center">Нет образовательных организаций с учетом данного фильтра</h1>
+                </div>
+            </div>
+        <% } %>
+        <%- include('./components/pagination.ejs',{
+            page_number,
+            route: '/accounts/admin/organizations',
+            other_query_params_str: other_query_params,
+            page_count
+        }) %>
+        <%- include('./components/account_footer.ejs') %>
+    </body>
+</html>

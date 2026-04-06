@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Страница управления файлами</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs', {page_name: 'files'}) %>
+        <h1 class="text-center">Страница управления файлами</h1>
+        <div class="public-light p-3">
+            <h2 class="text-center">Добавление нового файла</h2>
+        </div>
+        <div class="container">
+            <div class="card">
+                <div class="card-body">
+                    <form action="/accounts/admin/uploaded/add" enctype="multipart/form-data" method="post">
+                        <div class="mb-3">
+                            <label for="add_media" class="form-label">Выберите изображение/видео/документ (дополнительно):</label>
+                            <input type="file" accept="image/*,video/*,.doc,.docx,.pdf" class="form-control" name="file" id="add_media" />
+                        </div>
+                        <button type="submit" class="btn public-light">
+                            Загрузить новый файл
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="public-light p-3">
+            <h2 class="text-center">Удалить выбранный файл:</h2>
+        </div>
+        <div class="container">
+            <div class="card">
+                <div class="card-body">
+                    <form action="/accounts/admin/uploaded" enctype="multipart/form-data" method="post">
+                        <div class="mb-3">
+                            <label for="select_mime_type" class="form-label">Выбрать тип файла</label>
+                            <select
+                                class="form-select form-select-lg"
+                                name="mime_type"
+                                id="select_mime_type">
+                                <option selected value="">Без фильтрации</option>
+                                <option value="image">изображения</option>
+                                <option value="video">видео</option>
+                                <option value="application">документы</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn public-light">
+                            Отфильтровать
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <hr />
+        <div class="container">
+            <% files.forEach(file => { %>
+                <% if (file.mimeType == 'image') { %>
+            <h4>Тип: 
+                изображение 
+                url: <%= file.path %>
+            </h4>
+            <img src="<%= file.path %>" alt="изображение" style="max-width: 100%; max-height: 40vh; object-fit: contain;" />
+                <% } else if(file.mimeType == 'video') { %>
+            <h4>Тип: 
+                видео 
+                url: <%= file.path %>
+            </h4>
+            <video src="<%= file.path %>" alt="видео" muted controls autoplay style="max-width: 100%; max-height: 40vh; object-fit: contain;"></video>
+                <% } else if(file.mimeType == 'application') { %>
+            <h4>Тип: 
+                документ 
+                url: <%= file.path %>
+
+            </h4>
+            <a href="<%= file.path %>">можно скачать по этой ссылке</a>
+            <% } %>
+            <br />
+            <div class="text-center">
+                <form action="/accounts/admin/uploaded/remove" enctype="multipart/form-data" method="post">
+                    <input type="hidden" name="file_name" value="<%= file.path %>">
+                    <button type="submit" class="btn btn-danger">
+                        удалить данный файл
+                    </button>
+                </form>
+            </div>
+            <hr />
+            <br />
+            <br />
+            <% }) %>
+        </div>
+        <%- include('./components/account_footer.ejs') %>
+    </body>
+</html>

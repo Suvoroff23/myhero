@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Аккаунт члена жюри</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs',{page_name: 'account'}) %>
+        <% 
+                var stage_status = 'ok';
+                var stage_msg = '';
+
+            if (current_stage == 0){
+
+                stage_msg = 'Голосование пока не началось!'
+
+            } else if(current_stage == - 1){
+
+                stage_status = 'error';
+                stage_msg = 'Конкурс пока не начался! Скоро начнется прием работ участников!'
+
+            } else if(current_stage == 4){
+
+                stage_status = 'error';
+                stage_msg = 'Конкурс закончился!'
+
+            } else if (current_stage == adjudicator.stage) {
+
+                if(current_stage == 1){
+                    stage_msg = 'Школьный этап!';
+                } else if(current_stage == 2){
+                    stage_msg = 'Районный этап!';
+                } else if(current_stage == 3){
+                    stage_msg = 'Краевой этап!';
+                }
+
+            } else if(current_stage > adjudicator.stage){
+                if(current_stage == 2){
+                    stage_status = 'error';
+                    stage_msg = 'Вы не участвуете в Районном этапе голосования!';
+                } else if(current_stage == 3){
+                    stage_status = 'error';
+                    stage_msg = 'Вы не участвуете в Краевом этапе голосования!';
+                } else if(current_stage == 4){
+                    stage_msg = 'Конкурс закончился! Спасибо за ваши оценки!';
+                }
+            }
+
+        %>
+        <div class="<% if(stage_status == 'ok'){ %>bg-success<% } else if(stage_status == 'error') { %>bg-danger<% } %>">
+            <h1 class="text-center"><%= stage_msg %></h1>
+        </div>
+        <div class="container">
+            <% if (status == 'ok') { %>
+            <div class="card text-white  public-light">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } else if(status == 'error'){ %>
+            <div class="card text-white  bg-danger">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <hr />
+	<% if (diploma_path) { %>
+            <div class="container">
+                <div class="text-center"><a href="<%= diploma_path %>" role="button" class="btn btn-success"><h2>скачать диплом</h2></a></div>
+            </div>
+        <% } %>
+        <hr />
+	<div class="container">
+            <form action="/accounts/adjudicator/update/name" enctype="multipart/form-data" method="post">
+                <div class="mb-3">
+                    <h4><strong>Текущее имя: <%= adjudicator.name %></strong></h4>
+                    <label for="update_name" class="form-label">Введите ваше имя</label>
+                    <input type="text" name="name" required class="form-control" id="update_name" aria-describedby="init_update_name_help">
+                    <div id="init_update_name_help" class="form-text">Ваше имя может использоваться для формирования и отправки грамот за оценивание работ участников.</div>
+                </div>
+                <button type="submit" class="btn public-light">Изменить своё имя в аккаунте</button>
+            </form>
+            <form action="/accounts/adjudicator/update/surname" enctype="multipart/form-data" method="post">
+                <div class="mb-3">
+                    <h4><strong>Текущее фамилия: <%= adjudicator.surname %></strong></h4>
+                    <label for="init_surname" class="form-label">Введите вашу фамилию</label>
+                    <input type="text" name="surname" required class="form-control" id="init_surname" aria-describedby="init_surname_help">
+                    <div id="init_surname_help" class="form-text">Ваша фамилия может использоваться для формирования и отправки грамот за оценивание работ участников.</div>
+                </div>
+                <button type="submit" class="btn public-light">Изменить свою фамилию в аккаунте</button>
+            </form>
+            <form action="/accounts/adjudicator/update/second_name" enctype="multipart/form-data" method="post">
+                <div class="mb-3">
+                    <h4><strong>Текущее отчество: <%= adjudicator.second_name %></strong></h4>
+                    <label for="init_second_name" class="form-label">Введите ваше отчество</label>
+                    <input type="text" name="second_name" required class="form-control" id="init_second_name" aria-describedby="init_second_name_help">
+                    <div id="init_second_name_help" class="form-text">Ваше отчество может использоваться для формирования и отправки грамот за оценивание работ участников.</div>
+                </div>
+                <button type="submit" class="btn public-light">Изменить отчество в аккаунте</button>
+            </form>
+        </div>
+        <br />
+        <%- include('./components/account_footer.ejs') %>
+    </body>
+</html>
+
+<!-- <script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A111929a034c46a544a352e137e4e6ba4f6f3b3f2bf0408ae907fcc504d088a97&amp;width=622&amp;height=485&amp;lang=ru_RU&amp;scroll=true"></script> -->

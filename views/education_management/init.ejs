@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Инициализация аккаунта жюри</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs', {page_name: 'login'}) %>
+        <div class="container">
+            <% if (status == 'ok') { %>
+            <div class="card public-light">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } else if(status == 'error'){ %>
+            <div class="card text-white  bg-danger">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <div class="container">
+            <form action="/accounts/education_management/init" enctype="multipart/form-data" method="post">
+                <div class="mb-3">
+                    <label for="init_name" class="form-label">Введите ваше имя</label>
+                    <input type="text" minlength="2" name="name" required class="form-control" id="init_name">
+                </div>
+                <div class="mb-3">
+                    <label for="init_surname" class="form-label">Введите вашу фамилию</label>
+                    <input type="text" minlength="2" name="surname" required class="form-control" id="init_surname">
+                </div>
+                <div class="mb-3">
+                    <label for="init_second_name" class="form-label">Введите ваше отчество</label>
+                    <input type="text" minlength="2" name="second_name" required class="form-control" id="init_second_name">
+                </div>
+                <button type="submit" class="btn public-light">Отправить аккаунт на модерацию</button>
+            </form>
+        </div>
+    </body>
+    <%- include('./components/account_footer.ejs') %>
+</html>

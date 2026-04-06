@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/head.ejs') %>
+        <title>Новости</title>
+    </head>
+    <body>
+        <%- include('./components/navbar.ejs', {page_name: 'news'}) %>
+        <%- include('./components/header.ejs') %>
+        <div class="public-light p-3">
+            <h1 class="text-center">Новости</h1>
+        </div>
+        <br />
+        <div class="container ps-2">
+            <h5><a class="btn public-light" href="/news" role="button">К новостям</a></h5>
+        </div>
+        <br />
+        <div class="container">
+            <div class="card">
+                <% if (event.media.path) { %>
+                    <img src="<%= event.media.path %>" class="img-fluid rounded pt-3" alt="<%= event.title %>">
+                <% } else{ %>
+                    <img src="/medias/icons/icon.jpeg" class="img-fluid rounded pt-3" alt="<%= event.title %>">
+                <% } %>
+                <div class="public-light">
+                    <h4 class="text-center p-2"><%= event.title %></h4>
+                </div>
+                <div class="card-body">
+                    <div>
+                        <%- event.main_text %>
+                    </div>
+                </div>
+                <div class="card-footer text-end pe-5">
+                    <h5><strong><%= event.publication_date %></strong></h5>
+                </div>
+            </div>
+            <br />
+        </div>
+    </body>
+    <%- include('./components/footer.ejs') %>
+</html>

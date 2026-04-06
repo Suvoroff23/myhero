@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Регистрация аккаунта члена жюри</title>
+    </head>
+    <body>
+        <%- include('./components/account_header.ejs') %>
+        <div class="container">
+            <% if (status == 'ok') { %>
+            <div class="card text-white  public-light">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } else if(status == 'error'){ %>
+            <div class="card text-white  bg-danger">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <div class="container">
+            <div class="card text-center p-3">
+                <form action="/accounts/adjudicator/confirm_registration" enctype="multipart/form-data" method="post">
+                    <div class="mb-3">
+                        <label for="code" class="form-label">Введите код, пришедший на вашу почту</label>
+                        <input type="text" name="code" required class="form-control" id="code" aria-describedby="code_help">
+                    </div>
+                    <button type="submit" class="btn public-light">Отправить аккаунт на модерацию</button>
+                </form>
+            </div>
+        </div>
+        <div style="width: 80vw; height: 70vh;"></div>
+        <%- include('./components/account_footer.ejs') %>
+    </body>
+</html>

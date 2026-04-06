@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Регистрация аккаунта члена образовательной организации</title>
+    </head>
+    <body>
+        <%- include('./components/account_header.ejs') %>
+        <div class="container">
+            <% if (status == 'ok') { %>
+            <div class="card public-light">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } else if(status == 'error'){ %>
+            <div class="card text-white  bg-danger">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <h1 class="text-center">Вы можете зарегисрироваться как образовательная организация, чтобы ученики вашей школы могли участвовать в конкурсе</h1>
+        <div class="container">
+            <div class="card p-3">
+                <form action="/accounts/organization/start_registration" enctype="multipart/form-data" method="post">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Введите ваш электронный адрес</label>
+                        <input type="email" name="login" required class="form-control" id="email" aria-describedby="init_email_help">
+                        <div id="init_email_help" class="form-text">
+                            Ваш электронный адрес может использоваться для связи с вами и для ведения статистики.
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Введите пароль для вашего аккаунта образовательной организации</label>
+                        <input name="password" type="password" minlength="10" class="form-control" id="password" />
+                    </div>
+                    <button type="submit" class="btn public-light">Начать регистрацию</button>
+                </form>
+                <div class="card text-center p-1">
+                    <p class="text-center">
+                        <!-- Продолжая регистрацию вы соглашаетесь с <a href="#">условиями обработки персональных данных</a> -->
+                        <br />
+                        Наша <a href="/agreements/privacy_policy.pdf">политика конфиденциальности</a>
+                    </p>
+                    <a class="btn public-light" href="/accounts/organization/login" role="button"><h4 class="text-center">Я уже зарегисрировался</h4></a>
+                </div>
+            </div>
+        </div>
+        <%- include('./components/account_footer.ejs') %>
+        <%- include('./components/cookie_permission.ejs') %>
+    </body>
+</html>

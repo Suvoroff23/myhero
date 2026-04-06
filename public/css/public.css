@@ -1,0 +1,29 @@
+.public-main{
+    background-color: #CC0000;
+    color: #FFFFFF;
+}
+
+.public-light{
+    background-color: #FF6633;
+    color: #000000
+}
+
+.public-dark{
+    background-color: #333333;
+    color: #FFFFFF;
+}
+
+.footer-background{
+    /* #666666 */
+    /* background-color: #993300; */
+    background-color: #666666;
+    color: #FFFFFF;
+}
+
+img{
+    width: 100%;
+    max-width: 80vw;
+    max-height: 50vh;
+    height: auto;
+    object-fit: contain;
+}

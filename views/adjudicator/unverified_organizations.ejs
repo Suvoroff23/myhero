@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Аккаунт члена жюри</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs', {page_name: 'organizations_unverified'}) %>
+        <div class="container">
+            <% if (status == 'ok') { %>
+            <div class="card text-white  public-light">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } else if(status == 'error'){ %>
+            <div class="card text-white  bg-danger">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <div class="public-light">
+            <h3 class="text-center">Выберите район, в котором находится ваша образовательная организация и найдите вашу образовательную организацию. Проверьте все работы вашей образовательной организации! Дальше вы можете по желанию оценить работы участников из других образовательных организаций! На втором этапе выберите ваш район и оцените работы участников из вашего района!</h3>
+        </div>
+        <div class="container">
+            <div class="card border-3 border-success">
+                <div class="card-body">
+                <h4 class="ps-3">Отфильтровать по районам:</h4>
+                    <form class="flex-row row-gap-1 p-3" method="post" role="search" action="/accounts/adjudicator/organizations" enctype="multipart/form-data">
+                        <input type="hidden" name="verified" value="false">
+                        <label for="search_district" class="form-label">Фильтрация по районам</label>
+                        <select
+                            class="form-select form-select-lg"
+                            name="district"
+                            id="search_district"
+                        >
+                            <option value="0" selected>Без фильтрации по районам</option>
+                            <optgroup label="Городские округа">
+                                <option value="город Краснодар">город Краснодар</option>
+                                <option value="город Армавир">город Армавир</option>
+                                <option value="город-курорт Геленджик">город-курорт Геленджик</option>
+                                <option value="город Новороссийск">город Новороссийск</option>
+                                <option value="город-курорт Сочи">город-курорт Сочи</option>
+                                <option value="Сириус">Сириус</option>
+                            </optgroup>
+                            <optgroup label="муниципальные районы">
+                                <option value="Абинский район">Абинский район</option>
+                                <option value="Апшеронский район">Апшеронский район</option>
+                                <option value="Белоглинский район">Белоглинский район</option>
+                                <option value="Белореченский район">Белореченский район</option>
+                                <option value="Брюховецкий район">Брюховецкий район</option>
+                                <option value="Выселковский район">Выселковский район</option>
+                                <option value="Гулькевичский район">Гулькевичский район</option>
+                                <option value="Динской район">Динской район</option>
+                                <option value="Ейский район">Ейский район</option>
+                                <option value="Кавказский район">Кавказский район</option>
+                                <option value="Калининский район">Калининский район</option>
+                                <option value="Каневской район">Каневской район</option>
+                                <option value="Кореновский район">Кореновский район</option>
+                                <option value="Красноармейский район">Красноармейский район</option>
+                                <option value="Крыловский район">Крыловский район</option>
+                                <option value="Крымский район">Крымский район</option>
+                                <option value="Курганинский район">Курганинский район</option>
+                                <option value="Кущёвский район">Кущёвский район</option>
+                                <option value="Лабинский район">Лабинский район</option>
+                                <option value="Ленинградский район">Ленинградский район</option>
+                                <option value="Мостовский район">Мостовский район</option>
+                                <option value="Новокубанский район">Новокубанский район</option>
+                                <option value="Новопокровский район">Новопокровский район</option>
+                                <option value="Отрадненский район">Отрадненский район</option>
+                                <option value="Павловский район">Павловский район</option>
+                                <option value="Северский район">Северский район</option>
+                                <option value="Славянский район">Славянский район</option>
+                                <option value="Староминский район">Староминский район</option>
+                                <option value="Тбилисский район">Тбилисский район</option>
+                                <option value="Темрюкский район">Темрюкский район</option>
+                                <option value="Тимашевский район">Тимашевский район</option>
+                                <option value="Туапсинский муниципальный округ">Туапсинский муниципальный округ</option>
+                                <option value="Тихорецкий район">Тихорецкий район</option>
+                                <option value="Успенский район">Успенский район</option>
+                                <option value="Усть-Лабинский район">Усть-Лабинский район</option>
+                                <option value="Щербиновский район">Щербиновский район</option>
+                            </optgroup>
+                            <optgroup label="Муниципальные округа">
+                                <option value="город Горячий Ключ">Горячий Ключ</option>
+                                <option value="муниципальный округ Анапа">муниципальный округ Анапа</option>
+                                <option value="Приморско-Ахтарский муниципальный округ">Приморско-Ахтарский муниципальный округ</option>
+                            </optgroup>
+                        </select>
+                        <button class="btn btn-outline-success" type="submit">поиск</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <h1 class="text-center">Выберите образовательную организацию и оцените работы её участников</h1>
+        <div class="container">
+            <% organizations.forEach(organization => { %>
+                <% if (organization.unverifiedParticipantCount > 0) { %>
+                <div class="card border-primary">
+                    <div class="card-body">
+                        <h4 class="card-title"><%= organization.organization_name %></h4>
+                        <hr />
+                        <h5>Район: <%= organization.district %></h5>
+                        <hr />
+                        <h5>Населенный пункт: <%= organization.settlement %></h5>
+                        <hr />
+                        <div class="card-text">
+                            <%- organization.description_text %>
+                        </div>
+                    </div>
+                    <a class="btn public-light" href="/accounts/adjudicator/organization/works?id=<%= organization.id %>&verified=false" role="button">Посмотреть работы данной организации <span class="badge text-bg-secondary"><%= organization.unverifiedParticipantCount %></span></a>
+                </div>
+                <br />
+                <% } %>
+            <% }) %>
+        </div>
+        <% if (page_count > 1) { %>
+            <br />
+            <%- include('./components/pagination.ejs', {pageNumber: page_number, pageCount: page_count, route: ('/accounts/adjudicator/organizations?verified=true'), queryPageNumberParam: '&page_number'}) %>
+        <% } %>
+        <%- include('./components/account_footer.ejs') %>
+    </body>
+</html>

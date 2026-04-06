@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/head.ejs') %>
+        <title>Семейное древо</title>
+    </head>
+    <body>
+        <%- include('./components/navbar.ejs', {page_name: 'family'}) %>
+        <%- include('./components/header.ejs') %>
+        <%- family_tree_html %>
+    </body>
+    <%- include('./components/footer.ejs') %>
+</html>

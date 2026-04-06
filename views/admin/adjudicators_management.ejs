@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Страница статистики по членам жюри</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs', {page_name: 'adjudicators_management'}) %>
+        
+        <%
+        var contest_msg = '';
+        if (current_contest_stage <= 0) {
+            contest_msg = 'Школьный этап голосования ещё не начался. Вы смотрите, сколько членов жюри (и кто именно) проходит в районный этап голосования!';
+        } else if(current_contest_stage == 1){
+            contest_msg = 'Школьный этап голосования уже начался. Вы смотрите, сколько членов жюри (и кто именно) проходит в районный этап голосования!';
+        } else if(current_contest_stage == 2){
+            contest_msg = 'Районный этап голосования уже начался. Вы смотрите, сколько членов жюри (и кто именно) проходит в краевой этап голосования!';
+        } else if(current_contest_stage == 3){
+            contest_msg = 'Краевой этап голосования уже начался. Вы сможете изменить диапазон на всех этапах голосования после окончания конкурса!';
+        } else if(current_contest_stage == 4){
+            contest_msg = 'Конкурс закончился! Вы можете обновить все диапазоны для всех этапов голосования!';
+        } %>
+        <div class="text-center bg-success p-3 mb-5">
+            <h1><%= contest_msg %></h1>
+        </div>
+        <div class="container">
+            <h4 class="text-center">Общая информация:</h4>
+            <ul class="list-group list-group-numbered">
+                <li class="list-group-item">Члены жюри, которые проходят в следующий этап: <%= next_stage_adjudicators.length %></li>
+                <li class="list-group-item">Количество членов экспертного жюри, которые проходят в следующий этап: <%= expert_count %></li>
+                <li class="list-group-item">Количество членов народного жюри, которые проходят в следующий этап: <%= next_stage_adjudicators.length - expert_count %></li>
+            </ul>                    
+        </div>
+        <div class="public-light">
+            <h5 class="text-center">Редактировать диапазон допуска:</h5>
+        </div>
+        <br />
+        <div class="container">
+            <div class="public-light p-1">
+                <h6 class="text-center">Школьный этап</h6>
+            </div>
+            <form action="/accounts/admin/update_contest_range_deviation?stage=1" enctype="multipart/form-data" method="post">
+                <div class="mb-3">
+                    <label for="stage_1_range_deviation" class="form-label">Диапазон для школьного этапа:</label>
+                    <input
+                        type="number"
+                        class="form-control"
+                        name="range_deviation"
+                        id="stage_1_range_deviation"
+                        value="<%= range_deviation_stage_1 %>"
+                        min="1"
+                        max="10"
+                        <% if (current_contest_stage >= 2 && current_contest_stage <= 3) { %>
+                        disabled
+                        <% } %>
+                    />
+                </div>
+                <button type="submit" class="btn public-light" <% if (current_contest_stage >= 2 && current_contest_stage <= 3) { %>disabled <% } %>>
+                    Изменить диапазон для школьного этапа
+                </button>
+            </form>
+            <hr />
+            <div class="public-light p-1">
+                <h6 class="text-center">Районный этап</h6>
+            </div>
+            <form action="/accounts/admin/update_contest_range_deviation?stage=2" enctype="multipart/form-data" method="post">
+                <div class="mb-3">
+                    <label for="stage_2_range_deviation" class="form-label">Диапазон для районного этапа:</label>
+                    <input
+                        type="number"
+                        class="form-control"
+                        name="range_deviation"
+                        id="stage_2_range_deviation"
+                        value="<%= range_deviation_stage_2 %>"
+                        min="1"
+                        max="10"
+                        <% if (current_contest_stage == 3) { %>
+                        disabled
+                        <% } %>
+                    />
+                </div>
+                <button type="submit" class="btn public-light" <% if (current_contest_stage == 3) { %>disabled <% } %>>
+                    Изменить диапазон для районного этапа
+                </button>
+            </form>
+            <hr />
+            <!--
+            <div class="public-light p-1">
+                <h6 class="text-center">Краевой этап</h6>
+            </div>
+            <form action="/accounts/admin/update_contest_range_deviation?stage=3" enctype="multipart/form-data" method="post">
+                <div class="mb-3">
+                    <label for="stage_3_range_deviation" class="form-label">Диапазон для краевого этапа:</label>
+                    <input
+                        type="number"
+                        class="form-control"
+                        name="range_deviation"
+                        id="stage_3_range_deviation"
+                        value="1"
+                        min="1"
+                        max="10"
+                    />
+                </div>
+                <button type="submit" class="btn public-light">
+                    Изменить диапазон для краевого этапа
+                </button>
+            </form> -->
+        </div>
+        <hr />
+        <% if (next_stage_adjudicators.length > 0) { %>
+        <h1 class="text-center">Список членов жюри, которые проходят на следующий этап голосования:</h1>
+        <div class="container">
+            <% next_stage_adjudicators.forEach(adjudicator => { %>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row justify-content-center align-items-center g-2">
+                            <div class="col">
+                                <h5 class="text-center">Общая информация:</h5>
+                                <ul class="list-group">
+                                    <li class="list-group-item">Фамилия: <%= adjudicator.surname %></li>
+                                    <li class="list-group-item">Имя: <%= adjudicator.name %></li>
+                                    <li class="list-group-item">Отчество: <%= adjudicator.second_name %></li>
+                                    <% if (adjudicator.expert_info == 'verified_expert') { %>
+                                    <li class="list-group-item">Статус: Экспертное жюри</li>
+                                    <% } else{ %>
+                                    <li class="list-group-item">Статус: Народное жюри</li>
+                                    <% } %>
+                                    <li class="list-group-item">
+                                        <div class="d-flex">
+                                            <div class="me-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-envelope-at-fill" viewBox="0 0 16 16">
+                                                    <path d="M2 2A2 2 0 0 0 .05 3.555L8 8.414l7.95-4.859A2 2 0 0 0 14 2zm-2 9.8V4.698l5.803 3.546zm6.761-2.97-6.57 4.026A2 2 0 0 0 2 14h6.256A4.5 4.5 0 0 1 8 12.5a4.49 4.49 0 0 1 1.606-3.446l-.367-.225L8 9.586zM16 9.671V4.697l-5.803 3.546.338.208A4.5 4.5 0 0 1 12.5 8c1.414 0 2.675.652 3.5 1.671"/>
+                                                    <path d="M15.834 12.244c0 1.168-.577 2.025-1.587 2.025-.503 0-1.002-.228-1.12-.648h-.043c-.118.416-.543.643-1.015.643-.77 0-1.259-.542-1.259-1.434v-.529c0-.844.481-1.4 1.26-1.4.585 0 .87.333.953.63h.03v-.568h.905v2.19c0 .272.18.42.411.42.315 0 .639-.415.639-1.39v-.118c0-1.277-.95-2.326-2.484-2.326h-.04c-1.582 0-2.64 1.067-2.64 2.724v.157c0 1.867 1.237 2.654 2.57 2.654h.045c.507 0 .935-.07 1.18-.18v.731c-.219.1-.643.175-1.237.175h-.044C10.438 16 9 14.82 9 12.646v-.214C9 10.36 10.421 9 12.485 9h.035c2.12 0 3.314 1.43 3.314 3.034zm-4.04.21v.227c0 .586.227.8.581.8.31 0 .564-.17.564-.743v-.367c0-.516-.275-.708-.572-.708-.346 0-.573.245-.573.791"/>
+                                                </svg>
+                                            </div>
+                                            <%= adjudicator.email %>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col">
+                                <h5 class="text-center">Статистика:</h5>
+                                <ul class="list-group">
+                                    <li class="list-group-item"><h5>Количество организаций, работы которых были полностью оценены: <%= adjudicator.full_verified_organization_ids.length %></h5></li>
+                                    <li class="list-group-item"><h5>Количество оцененных работ: <%= adjudicator.participant_ratings.length %></h5></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h5 class="text-center">Этот член жюри больше не сможет оценивать работы участников конкурса. Вы сможете снова отметить его как проверенного в разделе "непроверенные члены жюри". Также его оценки не будут учитываться в дальнейшем при завершении этапа голосования!</h5>
+                        <form action="/accounts/admin/change_verification_status/adjudicator" enctype="multipart/form-data" method="post">
+                            <input type="hidden" value="<%= adjudicator.email %>" name="email" />
+                            <button type="submit" class="btn btn-danger">
+                                Забанить аккаунт члена народного жюри
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <br />
+            <% }) %>
+        </div>
+        <% } else{ %>
+            <div style="width: 100vw; height: 95vh;" class="d-flex align-items-center justify-content-center">
+                <div class="bg-success text-light" >
+                    <h1 class="text-center">Нет членов жюри</h1>
+                </div>
+            </div>
+        <% } %>
+        <%- include('./components/account_footer.ejs') %>
+    </body>
+</html>

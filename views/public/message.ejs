@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/head.ejs') %>
+        <title>Сообщение</title>
+    </head>
+    <body>
+        <%- include('./components/navbar.ejs', {page_name: 'index'}) %>
+        <div class="d-flex align-items-center justify-content-center" style="width: 100vw; height: 90vh;" >
+            <h1 class="text-center"><%- msg %></h1>
+        </div>
+    </body>
+    <%- include('./components/footer.ejs') %>
+</html>

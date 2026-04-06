@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/head.ejs') %>
+        <title>Контакты</title>
+    </head>
+    <body>
+        <%- include('./components/navbar.ejs', {page_name: 'contacts'}) %>
+        <%- include('./components/header.ejs') %>
+        <div class="public-light p-3">
+            <h1 class="text-center">Контакты</h1>
+        </div>
+        <div class="container">
+            <% if (status == 'ok') { %>
+            <br />
+            <div class="card public-light">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } else if(status == 'error'){ %>
+            <br />
+            <div class="card text-white  bg-danger">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <br />
+        <div class="container">
+            <form action="/sendMessage" class="card border-danger m-1 p-2" enctype="multipart/form-data" method="post">
+                <div class="mb-3">
+                    <label for="msg_email" class="form-label">Ваша электронная почта:</label>
+                    <input
+                        type="email"
+                        class="form-control"
+                        name="email"
+                        id="msg_email"
+                        aria-describedby="emailHelpId"
+                        placeholder="abc@mail.com"
+                    />
+                    <small id="emailHelpId" class="form-text text-muted">Для связи обратной связи с вами!</small>
+                </div>
+                <div class="mb-3">
+                    <label for="msg_name" class="form-label">Ваше имя:</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="name"
+                        id="msg_name"
+                        aria-describedby="helpId"
+                    />
+                    <small id="helpId" class="form-text text-muted">Для того, чтобы удобно было к вам обращаться!</small>
+                </div>
+                <div class="mb-3">
+                    <label for="msg_text" class="form-label">Ваше сообщение администратору платформы:</label>
+                    <textarea class="form-control" name="msg" id="msg_text" rows="10"></textarea>
+                </div>
+                <button type="submit" class="btn public-light">
+                    Отправить сообщение
+                </button>
+            </form>
+        </div>
+        <br />
+        <%- contacts_html %>
+    </body>
+    <%- include('./components/footer.ejs') %>
+</html>

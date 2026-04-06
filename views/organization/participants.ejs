@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Все участники конкурса от вашей организации</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs', {page_name: 'unverified_works'}) %>
+        <div class="container">
+            <% if (status == 'ok') { %>
+            <div class="card public-light">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } else if(status == 'error'){ %>
+            <div class="card text-white bg-danger">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <% if (participants.length > 0) { %>
+            <h1 class="text-center">Список непроверенных вами работ участников</h1>
+            <div class="container">
+                <% participants.forEach(participant => { %>
+                    <div class="card">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <img class="card-img-top" src="<%= participant.medias.contentMedias[0].path %>" style="max-width: 80vw; height: 50vh; object-fit: contain;" alt="<%= participant.title %>" />
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h4 class="card-title"><%= participant.title %></h4>
+                                    <h5>Номинация: <%= participant.nomination %></h5>
+                                    <div class="card-text">
+                                        <%- participant.annotation %>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a class="btn public-light" href="/accounts/organization/participant?id=<%= participant.id %>" role="button">Посмотреть данную работу</a>
+                        <div class="card-footer text-secondary">
+                            <h5 class="text-center">Автор: <%= participant.surname + ' ' + participant.name + ' ' + participant.second_name %></h5>
+                        </div>
+                    </div>
+                    <br />
+                <% }) %>
+            </div>
+        <% } else{ %>
+            <div style="width: 100vw; height: 95vh;" class="d-flex align-items-center justify-content-center">
+                <div class="bg-success text-light" >
+                    <h1 class="text-center">На данный момент вы проверили все отправленные на проверку работы/аккаунты участников!</h1>
+                </div>
+            </div>
+        <% } %>
+        <%- include('./components/account_footer.ejs') %>
+    </body>
+</html>

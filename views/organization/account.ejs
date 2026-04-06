@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Аккаунт члена жюри</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs', {page_name: 'account'}) %>
+        <% if (verified) { %>
+        <div class="bg-success text-light">
+            <h2 class="text-center">Ваш аккаунт верифицирован администратором платформы, теперь вы можете проверять работы/аккаунты участников!</h2>
+        </div>
+        <% } else{ %>
+        <div class="bg-danger text-light">
+            <% if (organization.district == "не выбрано" || organization.settlement == "не выбрано") { %>
+            <h2 class="text-center">Выберите округ/район/город и введите название населенного пункта!</h2>
+            <% } else { %>
+            <h2 class="text-center">Ваш аккаунт либо ещё не верифицирован администратором платформы, либо был заблокировани администратором платформы! Вы не можете проверять работы учеников вашей школы!</h2>
+            <br />
+            <h6>Если ваш аккаунт долго не может пройти верификацию, то пишите нам на почту: <strong>support@мойгерой.рус</strong>. Также проверяйте свою почту, которую указывали при регистрации: на неё могут приходить сообщения от администратора платформы.</h6>
+            <% } %>
+        </div>
+        <% } %>
+        <div class="container">
+            <% if (status == 'ok') { %>
+            <div class="card public-light">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } else if(status == 'error'){ %>
+            <div class="card text-white  bg-danger">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <div class="container">
+            <div class="card">
+                <% if (organization.media.path) { %>
+                    <img class="card-img-top" style="max-width: 80vw; height: 50vh; object-fit: contain;" src="<%= organization.media.path %>" alt="<%= organization.organization_name %>" />
+                <% } %>
+                <div class="card-body">
+                    <h4 class="card-title"><%= organization.organization_name %></h4>
+                    <ul class="list-group">
+                        <li class="list-group-item">Имя представителя: <%= organization.name %></li>
+                        <li class="list-group-item">Фамилия представителя: <%= organization.surname %></li>
+                        <li class="list-group-item">Отчество представителя: <%= organization.second_name %></li>
+                        <li class="list-group-item">Район: <%= organization.district %></li>
+                        <li class="list-group-item">Населенный пункт: <%= organization.settlement %></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <% if (!verified) { %>         
+        <br />
+        <hr />
+        <br />
+        <div class="container">
+            <form action="/accounts/organization/update/logo" enctype="multipart/form-data" method="post">
+                <div class="mb-3">
+                    <label for="update_logo" class="form-label">Вы можете загрузить логотип вашей организации</label>
+                    <input type="file" name="media" accept="image/*" required class="form-control" id="update_logo">
+                </div>
+                <button type="submit" class="btn public-light">Добавить/изменить логотип</button>
+            </form>
+            <hr />
+            <form action="/accounts/organization/update/name" enctype="multipart/form-data" method="post">
+                <div class="mb-3">
+                    <label for="update_name" class="form-label">Введите ваше имя</label>
+                    <input type="text" name="name" required class="form-control" id="update_name" aria-describedby="init_update_name_help">
+                    <div id="init_update_name_help" class="form-text">Вы можете изменить свое имя в аккаунте.</div>
+                </div>
+                <button type="submit" class="btn public-light">Изменить своё имя в аккаунте</button>
+            </form>
+            <hr />
+            <form action="/accounts/organization/update/surname" enctype="multipart/form-data" method="post">
+                <div class="mb-3">
+                    <label for="init_surname" class="form-label">Введите вашу фамилию</label>
+                    <input type="text" name="surname" required class="form-control" id="init_surname" aria-describedby="init_surname_help">
+                    <div id="init_surname_help" class="form-text">Вы можете изменить свою фамилию в аккаунте.</div>
+                </div>
+                <button type="submit" class="btn public-light">Изменить свою фамилию в аккаунте</button>
+            </form>
+            <hr />
+            <form action="/accounts/organization/update/second_name" enctype="multipart/form-data" method="post">
+                <div class="mb-3">
+                    <label for="init_second_name" class="form-label">Введите ваше отчество</label>
+                    <input type="text" name="second_name" required class="form-control" id="init_second_name" aria-describedby="init_second_name_help">
+                    <div id="init_second_name_help" class="form-text">Ваше отчество может использоваться для формирования и отправки грамот за оценивание работ участников.</div>
+                </div>
+                <button type="submit" class="btn public-light">Изменить отчество в аккаунте</button>
+            </form>
+            <hr />
+            <form action="/accounts/organization/update/organization_name" enctype="multipart/form-data" method="post">
+                <div class="mb-3">
+                    <label for="init_organization_name" class="form-label">Введите название вашей образовательной организации</label>
+                    <input type="text" name="organization_name" required class="form-control" id="init_organization_name" aria-describedby="init_organization_name_help">
+                    <div id="init_organization_name_help" class="form-text">От вашей образовательной организации смогут регистрироваться участники конкурса.</div>
+                </div>
+                <button type="submit" class="btn public-light">Изменить название организации</button>
+            </form>
+            <hr />
+            <form action="/accounts/organization/update/district" enctype="multipart/form-data" method="post">
+                <div class="mb-3">
+                    <label for="update_district" class="form-label">Выберите город/район/округ, где находится ваша школа</label>
+                    <select
+                        class="form-select form-select-lg"
+                        name="district"
+                        id="update_district"
+                    >
+                        <optgroup label="Городские округа">
+                            <option value="город Краснодар">город Краснодар</option>
+                            <option value="город Армавир">город Армавир</option>
+                            <option value="город-курорт Геленджик">город-курорт Геленджик</option>
+                            <option value="город Новороссийск">город Новороссийск</option>
+                            <option value="город-курорт Сочи">город-курорт Сочи</option>
+                            <option value="Сириус">Сириус</option>
+                        </optgroup>
+                        <optgroup label="муниципальные районы">
+                            <option value="Абинский район">Абинский район</option>
+                            <option value="Апшеронский район">Апшеронский район</option>
+                            <option value="Белоглинский район">Белоглинский район</option>
+                            <option value="Белореченский район">Белореченский район</option>
+                            <option value="Брюховецкий район">Брюховецкий район</option>
+                            <option value="Выселковский район">Выселковский район</option>
+                            <option value="Гулькевичский район">Гулькевичский район</option>
+                            <option value="Динской район">Динской район</option>
+                            <option value="Ейский район">Ейский район</option>
+                            <option value="Кавказский район">Кавказский район</option>
+                            <option value="Калининский район">Калининский район</option>
+                            <option value="Каневской район">Каневской район</option>
+                            <option value="Кореновский район">Кореновский район</option>
+                            <option value="Красноармейский район">Красноармейский район</option>
+                            <option value="Крыловский район">Крыловский район</option>
+                            <option value="Крымский район">Крымский район</option>
+                            <option value="Курганинский район">Курганинский район</option>
+                            <option value="Кущёвский район">Кущёвский район</option>
+                            <option value="Лабинский район">Лабинский район</option>
+                            <option value="Ленинградский район">Ленинградский район</option>
+                            <option value="Мостовский район">Мостовский район</option>
+                            <option value="Новокубанский район">Новокубанский район</option>
+                            <option value="Новопокровский район">Новопокровский район</option>
+                            <option value="Отрадненский район">Отрадненский район</option>
+                            <option value="Павловский район">Павловский район</option>
+                            <option value="Северский район">Северский район</option>
+                            <option value="Славянский район">Славянский район</option>
+                            <option value="Староминский район">Староминский район</option>
+                            <option value="Тбилисский район">Тбилисский район</option>
+                            <option value="Темрюкский район">Темрюкский район</option>
+                            <option value="Тимашевский район">Тимашевский район</option>
+                            <option value="Туапсинский муниципальный округ">Туапсинский муниципальный округ</option>
+                            <option value="Тихорецкий район">Тихорецкий район</option>
+                            <option value="Успенский район">Успенский район</option>
+                            <option value="Усть-Лабинский район">Усть-Лабинский район</option>
+                            <option value="Щербиновский район">Щербиновский район</option>
+                        </optgroup>
+                        <optgroup label="Муниципальные округа">
+                            <option value="город Горячий Ключ">Горячий Ключ</option>
+                            <option value="муниципальный округ Анапа">муниципальный округ Анапа</option>
+                            <option value="Приморско-Ахтарский муниципальный округ">Приморско-Ахтарский муниципальный округ</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <button type="submit" class="btn public-light">Изменить район/округ/город организации</button>
+            </form>
+            <hr />
+            <form action="/accounts/organization/update/settlement" enctype="multipart/form-data" method="post">
+                <div class="mb-3">
+                    <label for="init_settlement" class="form-label">Введите название вашего населенного пункта</label>
+                    <input type="text" name="settlement" required class="form-control" id="init_settlement">
+                </div>
+                <button type="submit" class="btn public-light">Изменить название населенного пункта</button>
+            </form>
+        </div>
+        <% } %>
+        <br />
+        <br />
+    <%- include('./components/account_footer.ejs') %>
+    </body>
+</html>
+
+<!-- <script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A111929a034c46a544a352e137e4e6ba4f6f3b3f2bf0408ae907fcc504d088a97&amp;width=622&amp;height=485&amp;lang=ru_RU&amp;scroll=true"></script> -->

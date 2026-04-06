@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Восттановление доступа к аккаунту</title>
+    </head>
+    <body>
+        <%- include('./components/account_header.ejs') %>
+        <div class="container">
+            <% if (status == 'ok') { %>
+            <div class="card public-light">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } else if(status == 'error'){ %>
+            <div class="card text-white  bg-danger">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <div class="container">
+            <div class="public-light p-3">
+                <h1 class="text-center">Вы можете восстановить доступ к своему аккаунту!</h1>
+                <h2 class="text-center">Перед тем как восстановить доступ к своему аккаунту проверьте свою почту! Обычно мы присылаем логин и пароль при регистрации аккаунта!</h2>
+            </div>
+            <br />
+            <div class="card p-3">
+                <form action="/accounts/participant/restore_access" enctype="multipart/form-data" method="post">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Введите ваш электронный адрес</label>
+                        <input type="email" name="email" required class="form-control" id="email" aria-describedby="init_email_help">
+                        <div id="init_email_help" class="form-text">
+                            На него придет код восстановления вашего аккаунта
+                        </div>
+                    </div>
+                    <button type="submit" class="btn public-light">Отправить код</button>
+                </form>
+                <br />
+                <div class="card text-center p-1">
+                    <a class="btn public-light" href="/accounts/participant/login" role="button"><h4 class="text-center">Я нашел логин и пароль на электронном ящике</h4></a>
+                </div>
+            </div>
+        </div>
+        <%- include('./components/account_footer.ejs') %>
+    </body>
+</html>

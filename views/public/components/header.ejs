@@ -1,0 +1,29 @@
+<header>
+    <% if (codex) { %>
+    <div class="mb-3 pt-5">
+        <div class="row g-0">
+            <div class="col-md-4">
+            <% if (!codex.media.path) { %>
+                <img
+                    src="/medias/icons/icon.jpeg"
+                    class="img-fluid rounded-start"
+                    alt="Card title"
+                    style="max-width: 100%; min-width: 20vw; max-height: 30vh;"
+                />
+            <% } else{ %>
+                <img
+                    src="<%= codex.media.path %>"
+                    class="img-fluid rounded-start"
+                    alt="Card title"
+                    style="max-width: 100%; min-width: 20vw; max-height: 30vh;"
+                />
+            <% } %>
+            </div>
+            <div class="col-md-8 p-5" id="codex_main_text_id">
+                <%- codex.main_text %>
+            </div>
+        </div>
+    </div>
+    <% } %>
+    <br />
+</header>

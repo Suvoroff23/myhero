@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Инициализация аккаунта жюри</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs', {page_name: 'login'}) %>
+        <div class="container">
+            <% if (status == 'ok') { %>
+            <div class="card text-white  public-light">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } else if(status == 'error'){ %>
+            <div class="card text-white  bg-danger">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <div class="container">
+            <form action="/accounts/adjudicator/init" enctype="multipart/form-data" method="post">
+                <div class="mb-3">
+                    <label for="init_name" class="form-label">Введите ваше имя</label>
+                    <input type="text" minlength="2" name="name" required class="form-control" id="init_name" aria-describedby="init_name_help">
+                    <div id="init_name_help" class="form-text">Ваше имя может использоваться для формирования и отправки грамот за оценивание работ участников.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="init_surname" class="form-label">Введите вашу фамилию</label>
+                    <input type="text" minlength="2" name="surname" required class="form-control" id="init_surname" aria-describedby="init_surname_help">
+                    <div id="init_surname_help" class="form-text">Ваше фамилия может использоваться для формирования и отправки грамот за оценивание работ участников.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="init_second_name" class="form-label">Введите ваше отчество</label>
+                    <input type="text" minlength="2" name="second_name" required class="form-control" id="init_second_name" aria-describedby="init_second_name_help">
+                    <div id="init_second_name_help" class="form-text">Ваше отчество может использоваться для формирования и отправки грамот за оценивание работ участников.</div>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="expert" id="init_expert_check" />
+                    <label class="form-check-label" for="init_expert_check">Я являюсь экспертом. Проверяю работы от школы!</label>
+                </div>
+                <hr />
+                <div class="mb-3 d-none" id="init_expert_info">
+                    <label for="init_district" class="form-label">Выберите округ / район / город, где расположена ваша организация</label>
+                    <select
+                        class="form-select form-select-lg"
+                        name="district"
+                        id="init_district"
+                    >
+                        <optgroup label="Городские округа">
+                            <option value="город Краснодар">город Краснодар</option>
+                            <option value="город Армавир">город Армавир</option>
+                            <option value="город-курорт Геленджик">город-курорт Геленджик</option>
+                            <option value="город Новороссийск">город Новороссийск</option>
+                            <option value="город-курорт Сочи">город-курорт Сочи</option>
+                            <option value="Сириус">Сириус</option>
+                        </optgroup>
+                        <optgroup label="муниципальные районы">
+                            <option value="Абинский район">Абинский район</option>
+                            <option value="Апшеронский район">Апшеронский район</option>
+                            <option value="Белоглинский район">Белоглинский район</option>
+                            <option value="Белореченский район">Белореченский район</option>
+                            <option value="Брюховецкий район">Брюховецкий район</option>
+                            <option value="Выселковский район">Выселковский район</option>
+                            <option value="Гулькевичский район">Гулькевичский район</option>
+                            <option value="Динской район">Динской район</option>
+                            <option value="Ейский район">Ейский район</option>
+                            <option value="Кавказский район">Кавказский район</option>
+                            <option value="Калининский район">Калининский район</option>
+                            <option value="Каневской район">Каневской район</option>
+                            <option value="Кореновский район">Кореновский район</option>
+                            <option value="Красноармейский район">Красноармейский район</option>
+                            <option value="Крыловский район">Крыловский район</option>
+                            <option value="Крымский район">Крымский район</option>
+                            <option value="Курганинский район">Курганинский район</option>
+                            <option value="Кущёвский район">Кущёвский район</option>
+                            <option value="Лабинский район">Лабинский район</option>
+                            <option value="Ленинградский район">Ленинградский район</option>
+                            <option value="Мостовский район">Мостовский район</option>
+                            <option value="Новокубанский район">Новокубанский район</option>
+                            <option value="Новопокровский район">Новопокровский район</option>
+                            <option value="Отрадненский район">Отрадненский район</option>
+                            <option value="Павловский район">Павловский район</option>
+                            <option value="Северский район">Северский район</option>
+                            <option value="Славянский район">Славянский район</option>
+                            <option value="Староминский район">Староминский район</option>
+                            <option value="Тбилисский район">Тбилисский район</option>
+                            <option value="Темрюкский район">Темрюкский район</option>
+                            <option value="Тимашевский район">Тимашевский район</option>
+                            <option value="Туапсинский муниципальный округ">Туапсинский муниципальный округ</option>
+                            <option value="Тихорецкий район">Тихорецкий район</option>
+                            <option value="Успенский район">Успенский район</option>
+                            <option value="Усть-Лабинский район">Усть-Лабинский район</option>
+                            <option value="Щербиновский район">Щербиновский район</option>
+                        </optgroup>
+                        <optgroup label="Муниципальные округа">
+                            <option value="город Горячий Ключ">Горячий Ключ</option>
+                            <option value="муниципальный округ Анапа">муниципальный округ Анапа</option>
+                            <option value="Приморско-Ахтарский муниципальный округ">Приморско-Ахтарский муниципальный округ</option>
+                        </optgroup>
+                    </select>
+                    <div id="init_org_id">
+
+                    </div>
+                </div>
+                <button type="submit" class="btn public-light">Отправить аккаунт на модерацию</button>
+            </form>
+        </div>
+    </body>
+    <%- include('./components/account_footer.ejs') %>
+    <script type="module" src="/js/adjudicator_init.js"></script>
+</html>

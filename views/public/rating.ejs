@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/head.ejs') %>
+        <title>Рейтинг</title>
+    </head>
+    <body>
+        <%- include('./components/navbar.ejs', {page_name: 'rating'}) %>
+        <%- include('./components/header.ejs') %>
+        <% 
+            var stage_statistics_msg = '';
+
+            if(current_stage == '1'){
+
+                stage_statistics_msg = 'Школьный этап';
+
+            }else if(current_stage == '2'){
+
+                stage_statistics_msg = 'Районный этап';
+
+            }else if(current_stage == '3'){
+
+                stage_statistics_msg = 'Краевой этап';
+
+            }
+
+        %>
+        <div class="public-light p-3">
+            <h1 class="text-center">Рейтинг участников</h1>
+        </div>
+        <div class="card">
+        <div>
+            <h3 class="text-center">Статистика:</h3>
+            <ul class="list-group">
+                <li class="list-group-item public-light">Участники за <%= stage_statistics_msg %></li>
+                <li class="list-group-item">Всего участников: <%= participants_count %></li>
+                <% if (nomination) { %>
+                    <li class="list-group-item">Участники только в номинации: <%= nomination %></li>                         
+                <% } %>
+                <% if (district) { %>
+                    <li class="list-group-item">Участники из: <%= district %></li>                         
+                <% } %>
+            </ul>
+        </div>
+        <h3 class="text-center">Можете отфильтровать список участников:</h3>
+            <div class="card-body">
+                <form action="/rating" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="search_nomination" class="form-label">Выберите номинацию</label>
+                        <select class="form-select form-select-lg" name="nomination" id="search_nomination">
+                            <option value="false">Без фильтрации по номинациям</option>
+                            <option value="Семейная легенда: От сердца к сердцу">«Семейная легенда: От сердца к сердцу»</option>
+                            <option value="Исторический герой или современник: След в вечности">«Исторический герой или современник: След в вечности»</option>
+                            <option value="Герою будущего: Письмо через годы">«Герою будущего: Письмо через годы»</option>
+                            <option value="Письмо на фронт: Спасибо за небо над головой">«Письмо на фронт: Спасибо за небо над головой»</option>
+                            <option value="Поэтические строки о герое: Ритм души">«Поэтические строки о герое: Ритм души»</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="search_district" class="form-label">Выберите город/район/округ</label>
+                        <select class="form-select form-select-lg" name="district" id="search_district">
+                            <option value="false">Без фильтрации по городам/районам/округам</option>
+                            <optgroup label="Городские округа">
+                                <option value="город Краснодар">город Краснодар</option>
+                                <option value="город Армавир">город Армавир</option>
+                                <option value="город-курорт Геленджик">город-курорт Геленджик</option>
+                                <option value="город Новороссийск">город Новороссийск</option>
+                                <option value="город-курорт Сочи">город-курорт Сочи</option>
+                                <option value="Сириус">Сириус</option>
+                            </optgroup>
+                            <optgroup label="муниципальные районы">
+                                <option value="Абинский район">Абинский район</option>
+                                <option value="Апшеронский район">Апшеронский район</option>
+                                <option value="Белоглинский район">Белоглинский район</option>
+                                <option value="Белореченский район">Белореченский район</option>
+                                <option value="Брюховецкий район">Брюховецкий район</option>
+                                <option value="Выселковский район">Выселковский район</option>
+                                <option value="Гулькевичский район">Гулькевичский район</option>
+                                <option value="Динской район">Динской район</option>
+                                <option value="Ейский район">Ейский район</option>
+                                <option value="Кавказский район">Кавказский район</option>
+                                <option value="Калининский район">Калининский район</option>
+                                <option value="Каневской район">Каневской район</option>
+                                <option value="Кореновский район">Кореновский район</option>
+                                <option value="Красноармейский район">Красноармейский район</option>
+                                <option value="Крыловский район">Крыловский район</option>
+                                <option value="Крымский район">Крымский район</option>
+                                <option value="Курганинский район">Курганинский район</option>
+                                <option value="Кущёвский район">Кущёвский район</option>
+                                <option value="Лабинский район">Лабинский район</option>
+                                <option value="Ленинградский район">Ленинградский район</option>
+                                <option value="Мостовский район">Мостовский район</option>
+                                <option value="Новокубанский район">Новокубанский район</option>
+                                <option value="Новопокровский район">Новопокровский район</option>
+                                <option value="Отрадненский район">Отрадненский район</option>
+                                <option value="Павловский район">Павловский район</option>
+                                <option value="Северский район">Северский район</option>
+                                <option value="Славянский район">Славянский район</option>
+                                <option value="Староминский район">Староминский район</option>
+                                <option value="Тбилисский район">Тбилисский район</option>
+                                <option value="Темрюкский район">Темрюкский район</option>
+                                <option value="Тимашевский район">Тимашевский район</option>
+                                <option value="Туапсинский муниципальный округ">Туапсинский муниципальный округ</option>
+                                <option value="Тихорецкий район">Тихорецкий район</option>
+                                <option value="Успенский район">Успенский район</option>
+                                <option value="Усть-Лабинский район">Усть-Лабинский район</option>
+                                <option value="Щербиновский район">Щербиновский район</option>
+                            </optgroup>
+                            <optgroup label="Муниципальные округа">
+                                <option value="город Горячий Ключ">Горячий Ключ</option>
+                                <option value="муниципальный округ Анапа">муниципальный округ Анапа</option>
+                                <option value="Приморско-Ахтарский муниципальный округ">Приморско-Ахтарский муниципальный округ</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="search_stage" class="form-label">Выберите этап</label>
+                        <select class="form-select form-select-lg" name="stage" id="search_stage">
+                            <option value="false">Текущий этап</option>
+                            <option value="1">Школьный этап</option>
+                            <option value="2">Районный этап</option>
+                            <option value="3">Краевой этап</option>
+                            <option value="4">Победители конкурса</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn public-light">
+                        Отфильтровать
+                    </button>
+                </form>
+            </div>
+        </div>
+        <h1 class="text-center">Рейтинг участников</h1>
+        <% if (current_stage > 0 && participants) { %>
+            <% if (participants.length > 0) { %>
+            <div class="overflow-auto">
+                <table class="table table-dark table-striped" style="max-width: 99vw; min-width: 700px;">
+                    <thead>
+                        <tr class="table-primary">
+                          <th scope="col">№</th>
+                          <th scope="col">Автор</th>
+                          <th scope="col">Номинация</th>
+                          <th scope="col">Название произведения</th>
+                          <% if (participants[0].current_average_rating > 0) { %>
+                            <th scope="col">Средняя оценка</th>                       
+                          <% } %>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% for( let index = 0; index < participants.length; index++ ) { %>
+                        <tr>
+                            <th scope="row"><%= index + 1 %></th>
+                            <td><%= participants[index].surname + ' ' + participants[index].name %></td>
+                            <td><%= participants[index].nomination %></td>
+                            <td><a class="btn public-main" href="/participant?id=<%= participants[index].id %>" role="button"><%= participants[index].title %></a></td>
+                            <% if (participants[0].current_average_rating > 0) { %>
+                            <td><%= participants[index].current_average_rating %></td>
+                            <% } %>
+                        </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+            <% } else{%>
+                <h2 class="text-center">Пока нет участников</h2>
+            <% } %>
+        <% } else{ %>
+        <div class="container">
+            <h3 class="text-center">Участники пока не загрузили свои работы!</h3>
+        </div>
+        <% } %>
+        <br />
+        <%- include('./components/pagination.ejs',{
+            page_number,
+            route: '/rating',
+            other_query_params_str: other_query_params,
+            page_count
+        }) %>
+    </body>
+    <%- include('./components/footer.ejs') %>
+</html>

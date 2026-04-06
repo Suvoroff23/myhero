@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./components/account_head.ejs') %>
+    <title>Вход в аккаунт администратора платформы</title>
+</head>
+<body>
+    <% if (authorized) { %>
+        <%- include('./components/account_navbar.ejs', {page_name: 'login'}) %>
+    <% } else{ %>
+        <%- include('./components/account_header.ejs') %>
+    <% } %>
+    <h1 class="ms-5">Главная панель администратора платформы</h1>
+    <% if (!authorized) { %>
+        <% if (attempts_remain < 1) { %>
+            <div style="height: 70vh;" class="d-flex align-items-center ">
+                <div style="width: 100%;" class="bg-danger text-white p-5 text-center">
+                    <h2>Превышено допустимое кол-во попыток!</h2>
+                    <p>Ваш аккаунт временно заблокирован! Попробуйте снова через 10 минут!</p>
+                </div>
+            </div>
+            <% } else { %>
+            <% if (attempts_remain != 6) { %>
+            <div class="container text-center">
+                <h2>Количество оставшихся попыток <%= attempts_remain %></h2>
+            </div>
+            <% } %>
+            <div class="container">
+                <form action="/accounts/admin/login" method="post" enctype="multipart/form-data">
+                    <label for="log">Логин:</label><br /><br />
+                    <input class="form-control" type="text" name="login" id="log" minlength="1">
+                    <label for="pass">Пароль:</label><br /><br />
+                    <input class="form-control" type="password" name="password" id="pass" minlength="1"><br />
+                    <button type="submit" class="btn btn-primary">
+                        Войти
+                    </button>
+                </form>
+            </div>
+            <% } %>
+    <% } else{ %>
+        <div class="container">
+            <br />
+            <h2 class="text-center">Общие рекомендации:</h2>
+            <br />
+            <ol>
+                <li><strong>Сжатие изображений</strong>: каждое вводимое вами изображение конвертируйте в формат <strong>WebP</strong>. Это влияет на скорость загрузки страницы => на продвижение</li>
+                <li><strong>Отправка какой-либо информации в админке</strong>: При публикации/изменении/удалении какой-либо информации на сайте необходимо время на выполнение операции! Не обновляйте страницу лишний раз, это только замедлит выполнение операции!</li>
+                <li><strong>Отправка изображений и видео:</strong>: вы не можете добавлять в свои статьи изображения в редакторах текста (там, где требуется указать URL). Для этого необходимо обратиться к администратору, чтобы он загрузил изображение или видео на сервер и отправил URL вашего изображения/видео контента!</li>
+            </ol>
+            <br />
+            <div class="d-flex justify-content-center">
+                <form action="/accounts/admin/logout" method="post" enctype="multipart/form-data">
+                    <button type="submit" class="btn btn-danger">
+                        Выйти с админки
+                    </button>
+                </form>
+            </div>
+        </div>
+    <% } %>
+    <%- include('./components/account_footer.ejs') %>
+</body>
+</html>

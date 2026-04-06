@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/head.ejs') %>
+        <title>Главная</title>
+    </head>
+    <body>
+        <%- include('./components/navbar.ejs', {page_name: 'index'}) %>
+        <%- include('./components/header.ejs') %>
+        <%- index_html %>
+    </body>
+    <%- include('./components/footer.ejs') %>
+</html>

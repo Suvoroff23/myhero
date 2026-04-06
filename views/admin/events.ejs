@@ -1,0 +1,144 @@
+<% 
+    function parseEventTypeNumber(event_type_number) {
+        
+        var result = '';
+        switch (event_type_number) {
+            case 0:
+                result = 'статьи для всех пользователей в разделе новости';
+                break;
+            case 1:
+                result = 'анонсы для всех пользователей';
+                break;
+            case 2:
+                result = 'статьи в личном кабинете для участника конкурса';
+                break;
+            case 3:
+                result = 'статьи в личном кабинете для образовательной организации';
+                break;
+            case 4:
+                result = 'статьи в личном кабинете для члена жюри';
+                break;
+            case 5:
+                result = 'статьи в личном кабинете для представителя управления образования';
+                break;
+            default:
+                result = 'Ошибка! Не удалось определить тип статьи';
+                break;
+        }
+
+        return result;
+        
+    }
+
+%>
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Страница управления всеми статьями</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs', {page_name: 'events'}) %>
+        <% if (events) { %>
+        <div class="container">
+            <div class="row justify-content-center align-items-center g-2">
+                <div class="col-md-4 text-center">
+                    <h4 class="text-center">Общая информация:</h4>
+                    <ul class="list-group list-group-numbered">
+                        <li class="list-group-item">Количество статей с текущим типом: <%= events.lenght %></li>
+                        <li class="list-group-item">Тип статей: <%= parseEventTypeNumber((event_type - 1) + 1) %></li>
+                    </ul>
+                    <a class="btn btn-success" href="/accounts/admin/add_event" role="button">Добавить новую статью</a>                
+                </div>
+                <div class="col-md-8">
+                    <h4 class="text-center">Можете отфильтровать список статей:</h4>
+                    <div class="card">
+                        <div class="card-body">
+                            <form action="/accounts/admin/events" class="d-flex justify-content-evenly align-items-center" method="post" enctype="multipart/form-data">
+                                <div class="mb-3">
+                                    <label for="search_event_type" class="form-label">Выберите тип статьи:</label>
+                                    <select class="form-select form-select-lg" name="event_type" id="search_event_type">
+                                        <option selected value="0">для всех пользователей в разделе новости</option>
+                                        <option value="1">анонсы для всех пользователей (главная страница)</option>
+                                        <option value="2">статья в личном кабинете для участника конкурса</option>
+                                        <option value="3">статья в личном кабинете для образовательной организации</option>
+                                        <option value="4">статья в личном кабинете для члена жюри</option>
+                                        <option value="5">статья в личном кабинете для представителя управления образования
+                                        </option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-dark border-success">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                                        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <hr />
+        <h1 class="text-center">Список статей:</h1>
+        <div class="container">
+            <% events.forEach(event => { %>
+                <div class="card">
+                    <% if (event.media) { %>
+                        <% if (event.media.path) { %>
+                            <img class="card-img-top" style="max-width: 80vw; height: 50vh; object-fit: contain;" src="<%= event.media.path %>" alt="<%= event.title %>" />
+                        <% } %>
+                    <% } %>
+                    <div class="public-light">
+                        <h2 class="text-center"><%= event.title %></h2>
+                    </div>
+                    <div class="card-body">
+                        <hr />
+                        <h4><strong>Тип: <%= parseEventTypeNumber(event.event_type) %></strong></h4>
+                        <hr />
+                        <h4><strong>Аннотация:</strong></h4>
+                        <div>
+                            <%- event.annotation %>
+                        </div>
+                        <hr />
+                        <h4><strong>Основной текст:</strong></h4>
+                        <div>
+                            <%- event.main_text  %>
+                        </div>
+                        <div class="d-flex justify-content-end">
+                            <h5><strong>Дата публикации: <%= event.publication_date %></strong></h5>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="row justify-content-center align-items-center g-2">
+                            <div class="col p-3 text-center">
+                                <a class="btn btn-warning" href="/accounts/admin/event?id=<%= event.id %>" role="button">Страница редактирования</a>
+                            </div>
+                            <div class="col p-3 text-center">
+                                <form action="/accounts/admin/event/remove?id=<%= event.id %>" method="post" enctype="multipart/form-data">
+                                    <button type="submit" class="btn btn-danger">
+                                        Удалить
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br />
+            <% }) %>
+        </div>
+        <% } else{ %>
+            <div style="width: 95vw; height: 95vh;" class="d-flex align-items-center justify-content-center">
+                <div class="bg-success text-light" >
+                    <h1 class="text-center">Нет статей</h1>
+                </div>
+            </div>
+        <% } %>
+        <%- include('./components/pagination.ejs',{
+            page_number,
+            route: '/accounts/admin/events',
+            other_query_params_str: ('event_type=' + event_type),
+            page_count
+        }) %>
+        <%- include('./components/account_footer.ejs') %>
+    </body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/head.ejs') %>
+        <title>организации</title>
+    </head>
+    <body>
+        <%- include('./components/navbar.ejs', {page_name: 'organizations'}) %>
+        <%- include('./components/header.ejs') %>
+        <div class="public-light p-3 text-center">
+            <h1>Верифицированные образовательные организации</h1>
+        </div>
+        <br />
+        <div class="container">
+            <div class="row justify-content-center g-2 align-items-center">
+                <div class="col-md-4">
+                    <h4 class="text-center">Общая информация:</h4>
+                    <ul class="list-group">
+                        <li class="list-group-item">Всего верифицированных образовательных организаций: <% if (organizations) { %><%= organizations_count %><% } else{ %><%= '0' %><% } %></li>
+                    </ul>
+                </div>
+                <div class="col-md-8">
+                    <h4 class="text-center">Поиск организаций:</h4>
+                    <form action="/organizations" enctype="multipart/form-data" method="post">
+                        <div class="mb-3">
+                            <label for="search_district" class="form-label">Выберите округ / район / город, где расположены организации</label>
+                            <select class="form-select form-select-lg" name="district" id="search_district">
+                                <option value="false">Без фильтрации</option>
+                                <optgroup label="Городские округа">
+                                    <option value="город Краснодар">город Краснодар</option>
+                                    <option value="город Армавир">город Армавир</option>
+                                    <option value="город-курорт Геленджик">город-курорт Геленджик</option>
+                                    <option value="город Новороссийск">город Новороссийск</option>
+                                    <option value="город-курорт Сочи">город-курорт Сочи</option>
+                                    <option value="Сириус">Сириус</option>
+                                </optgroup>
+                                <optgroup label="муниципальные районы">
+                                    <option value="Абинский район">Абинский район</option>
+                                    <option value="Апшеронский район">Апшеронский район</option>
+                                    <option value="Белоглинский район">Белоглинский район</option>
+                                    <option value="Белореченский район">Белореченский район</option>
+                                    <option value="Брюховецкий район">Брюховецкий район</option>
+                                    <option value="Выселковский район">Выселковский район</option>
+                                    <option value="Гулькевичский район">Гулькевичский район</option>
+                                    <option value="Динской район">Динской район</option>
+                                    <option value="Ейский район">Ейский район</option>
+                                    <option value="Кавказский район">Кавказский район</option>
+                                    <option value="Калининский район">Калининский район</option>
+                                    <option value="Каневской район">Каневской район</option>
+                                    <option value="Кореновский район">Кореновский район</option>
+                                    <option value="Красноармейский район">Красноармейский район</option>
+                                    <option value="Крыловский район">Крыловский район</option>
+                                    <option value="Крымский район">Крымский район</option>
+                                    <option value="Курганинский район">Курганинский район</option>
+                                    <option value="Кущёвский район">Кущёвский район</option>
+                                    <option value="Лабинский район">Лабинский район</option>
+                                    <option value="Ленинградский район">Ленинградский район</option>
+                                    <option value="Мостовский район">Мостовский район</option>
+                                    <option value="Новокубанский район">Новокубанский район</option>
+                                    <option value="Новопокровский район">Новопокровский район</option>
+                                    <option value="Отрадненский район">Отрадненский район</option>
+                                    <option value="Павловский район">Павловский район</option>
+                                    <option value="Северский район">Северский район</option>
+                                    <option value="Славянский район">Славянский район</option>
+                                    <option value="Староминский район">Староминский район</option>
+                                    <option value="Тбилисский район">Тбилисский район</option>
+                                    <option value="Темрюкский район">Темрюкский район</option>
+                                    <option value="Тимашевский район">Тимашевский район</option>
+                                    <option value="Туапсинский муниципальный округ">Туапсинский муниципальный округ</option>
+                                    <option value="Тихорецкий район">Тихорецкий район</option>
+                                    <option value="Успенский район">Успенский район</option>
+                                    <option value="Усть-Лабинский район">Усть-Лабинский район</option>
+                                    <option value="Щербиновский район">Щербиновский район</option>
+                                </optgroup>
+                                <optgroup label="Муниципальные округа">
+                                    <option value="город Горячий Ключ">Горячий Ключ</option>
+                                    <option value="муниципальный округ Анапа">муниципальный округ Анапа</option>
+                                    <option value="Приморско-Ахтарский муниципальный округ">Приморско-Ахтарский муниципальный округ</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn public-light">
+                            Отфильтровать
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <% if (organizations) { %>
+            <% if (organizations.length > 0) { %>
+        <h1 class="text-center">Список организаций</h1>
+        <div class="container">
+            <% organizations.forEach(organization => { %>
+                <div class="card">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <% if (organization.media.path) { %>                                 
+                                <img class="card-img-top" src="<%= organization.media.path %>" style="max-width: 100%; height: 50vh; object-fit: contain;" alt="<%= organization.organization_name %>" />
+                            <% } else{ %>
+                                <img class="card-img-top" src="/medias/icons/icon.jpeg" style="max-width: 100%; height: 50vh; object-fit: contain;" alt="<%= organization.organization_name %>" />
+                            <% } %>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <h4 class="card-title"><%= organization.organization_name %></h4>
+                                <h5>Адрес: <%= organization.district + '/' + organization.settlement + '/' + organization.organization_name %></h5>
+                                <h5>Количество участников от данной организации: <%= organization.participants.length %></h5>
+                                <div class="overflow-auto">
+                                    <table class="table table-dark table-striped" style="max-width: 99vw; min-width: 700px;">
+                                        <thead>
+                                            <tr class="table-primary">
+                                              <th scope="col">№</th>
+                                              <th scope="col">Автор</th>
+                                              <th scope="col">Номинация</th>
+                                              <th scope="col">Название произведения</th>
+                                              <% if (organization.participants.lenght > 0) { %>
+                                                <% if (organization.participants[0].current_average_rating > 0) { %>
+                                                    <th scope="col">Средняя оценка</th>                       
+                                                  <% } %>
+                                              <% } %>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <% for( let index = 0; index < organization.participants.length; index++ ) { %>
+                                            <tr>
+                                                <th scope="row"><%= index + 1 %></th>
+                                                <td><%= organization.participants[index].surname + ' ' + organization.participants[index].name %></td>
+                                                <td><%= organization.participants[index].nomination %></td>
+                                                <td><a class="btn public-main" href="/participant?id=<%= organization.participants[index].id %>" role="button"><%= organization.participants[index].title %></a></td>
+                                                <% if (organization.participants[0].current_average_rating > 0) { %>
+                                                <td><%= organization.participants[index].current_average_rating %></td>
+                                                <% } %>
+                                            </tr>
+                                            <% } %>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br />
+            <% }) %>
+        </div>
+    <% }  else{ %>
+        <div style="width: 100vw; height: 40vh;" class="d-flex align-items-center justify-content-center">
+            <h1 class="text-center">Нет образовательных организаций</h1>
+        </div>
+    <% } } %>
+    <%- include('./components/pagination.ejs',{
+        page_number,
+        route: '/accounts/education_management/organizations',
+        other_query_params_str: other_query_params,
+        page_count
+    }) %>
+    </body>
+    <%- include('./components/footer.ejs') %>
+</html>

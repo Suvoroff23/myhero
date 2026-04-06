@@ -1,0 +1,8 @@
+# it's a comment
+
+node_modules
+licenses.txt
+NOTICE.txt
+.dockerignore
+Dockerfile
+

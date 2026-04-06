@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/head.ejs') %>
+        <script type="text/javascript" src="https://vk.com/js/api/share.js?93" charset="windows-1251"></script>
+        <title>Работа участника</title>
+    </head>
+    <body>
+        <%- include('./components/navbar.ejs', {page_name: 'rating'}) %>
+        <%- include('./components/header.ejs') %>
+        <div class="public-light p-3">
+            <h1 class="text-center">Работа участника</h1>
+        </div>
+        <br />
+        <div class="row justify-content-center align-items-center g-2">
+            <div class="col-md-6 text-center">
+                <h3 class="d-none d-md-block">Участник</h3>
+                <br />
+                <div class="card">
+                    <div class="text-center">
+                        <% if (participant.medias.mainMedia.path) { %>
+                            <img src="<%= participant.medias.mainMedia.path %>" style="max-width: 70vw; height: 50vh; object-fit: contain;" alt="<%= participant.title %>" />             
+                        <% } else{ %>
+                            <img style="max-width: 70vw; height: 50vh; object-fit: contain;" src="/medias/icons/icon.jpeg" alt="Title" />             
+                        <% } %>
+                    </div>
+                    <div class="card-body text-center">
+                        <h4 class="card-title"><%= participant.title %></h4>
+                        <div class="card-text">
+                            <%- participant.main_text %>
+                        </div>
+                        <br />
+                        <ul class="list-group text-start">
+                            <li class="list-group-item public-light">Автор: <%= participant.surname + ' ' + participant.name + ' ' + participant.second_name %></li>
+                            <li class="list-group-item">Номинация: <%= participant.nomination %></li>
+                            <li class="list-group-item">Класс: <%= participant.class_number %></li>
+                            <% if (participant.current_average_rating > 0) { %>
+                            <li class="list-group-item">Рейтинг: <%= participant.current_average_rating %></li>                                 
+                            <li class="list-group-item">Оценка экспертов: <%= participant.experts_average_rating %></li>                                 
+                            <li class="list-group-item">Оценка народного жюри: <%= participant.folk_average_rating %></li>                                 
+                            <% } %>
+			    <% if (diploma_path) { %>
+                            <li class="list-group-item"><a href="<%= diploma_path %>" role="button" class="btn btn-success">диплом</a></li>
+                            <% } %>
+                        
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="d-sm-block d-md-none public-light p-2 text-center">
+                <h3>Мой герой</h3>
+            </div>
+            <div class="col-md-6 text-center">
+                <h3 class="d-none d-md-block">Мой герой</h3>
+                <br />
+                <div class="card">
+                    <div class="text-center">
+                    <% if (participant.medias.contentMedias) { %>
+                    <!-- -------------     Carousel start ---------------------- -->
+                    <div id="carouselCaptions" class="carousel slide">
+                        <div class="carousel-indicators card flex-row" style="background-color: rgba(1, 13, 52, 0.39);">
+                        <% for( let index = 0; index < participant.medias.contentMedias.length; index++ ) { %>
+                            <button type="button" data-bs-target="#carouselCaptions" data-bs-slide-to="<%= index %>" aria-label="<%= (index + 1) %>" <% if (index == 0) { %>class="active" aria-current="true" <% } %>></button>
+                        <% } %>
+                        </div>
+                        <div class="carousel-inner">
+                        <% for( let index = 0; index < participant.medias.contentMedias.length; index++ ) { %>
+                        <div class="carousel-item text-center <% if (index == 0) { %>active<% } %>">
+                            <img src="<%= participant.medias.contentMedias[index].path %>" style="max-width: 75%; height: 50vh; object-fit: contain;" alt="<%= participant.hero_name %>">
+                        </div>
+                        <% } %>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselCaptions" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon card border-1 border-danger" style="background-color: rgba(1, 13, 52, 0.39);" aria-hidden="true"></span>
+                        <span class="visually-hidden">Предыдущий</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselCaptions" data-bs-slide="next">
+                        <span class="carousel-control-next-icon card border-1 border-danger" style="background-color: rgba(1, 13, 52, 0.39);" aria-hidden="true"></span>
+                        <span class="visually-hidden">Следующий</span>
+                        </button>
+                    </div>
+                    <!-- --------------    Carousel end ----------------------- -->
+                    <% } else { %>
+                        <div class="border p-5">
+                            <img style="max-width: 70vw; height: 50vh; object-fit: contain;" src="/medias/icons/icon.jpeg" alt="Title" />             
+                        </div>
+                    <% } %>
+                    </div>
+                    <div class="card-body text-center">
+                        <ul class="list-group">
+                            <li class="list-group-item public-light">ФИО героя: <%= participant.hero_surname + ' ' + participant.hero_name + ' ' + participant.hero_second_name %></li>
+                            <li class="list-group-item">Годы жизни героя: <%- participant.hero_birth_death %></li>
+                        </ul>
+                        <h4>Биография героя</h4>
+                        <div class="card-text">
+                            <%- participant.hero_biography %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="row justify-content-center align-items-center g-2">
+            <div class="col-md-3 col-sm-12 text-center">
+                <div class="row justify-content-center align-items-center g-2">
+                    <div class="col d-block d-md-none text-center">
+                        <h5>Поделитесь с друзьями</h5>
+                    </div>
+                    <div class="col">
+                        <script async src="https://telegram.org/js/telegram-widget.js?22" data-telegram-share-url="http://localhost:8080" data-size="large"></script>
+                        <div class="d-flex justify-content-center" id="vk_share_div">
+                            <!-- <script type="text/javascript">
+                                document.write(VK.Share.button());
+                            </script> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-9 col-sm-12 text-center">
+                <a class="btn public-light" href="/accounts/adjudicator/login" role="button"><h4 class="p-1">проголосовать за участника</h4></a>
+            </div>
+        </div>
+        <br />
+    </body>
+    <script type="module" src="/js/participant_work_share.js"></script>
+    <%- include('./components/footer.ejs') %>
+</html>

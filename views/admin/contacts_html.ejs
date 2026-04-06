@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Редактор контента и дизайна</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs', {page_name: 'other'}) %>
+        <h1 class="text-center">Редактор контента и дизайна на странице 'Контакты'</h1>
+        <div class="container">
+            <% if (status == 'ok') { %>
+            <div class="card public-light">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } else if(status == 'error'){ %>
+            <div class="card text-white bg-danger">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <h2 class="text-center">Ваш контент на странице 'Контакты'.</h2>
+        <hr />
+        <br />
+        <%- contacts_html %>
+        <br />
+        <hr />
+        <h2 class="text-center">Ваш код:</h2>
+        <br />
+        <div>
+            <%= contacts_html %>
+        </div>
+        <h3 class="text-center">Мы используем библиотеку <a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/">bootstrap</a> версия 5.3. Переходите по ссылке для документации для создания своего дизайна. Библиотека уже подключена и готова к использованию.</h3>
+        <div class="container">
+            <div class="card">
+                <div class="card-body">
+                    <form action="/accounts/admin/contacts_html" enctype="multipart/form-data" method="post">
+                        <div class="mb-3">
+                            <label for="add_text" class="form-label">Введите контент для вашей страницы "Контакты"</label>
+                            <textarea class="summernote" name="contacts_html" id="add_text" required ></textarea>
+                        </div>
+                        <button type="submit" class="btn public-light">
+                            Изменить контент и дизайн "Контакты"
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="container">
+            <div>
+                <div class="mb-3">
+                    <label for="select_uploaded_file_mime_type" class="form-label">Выберите тип файла, который вам нужен!</label>
+                    <select class="form-select form-select-lg" name="mime_type" id="select_uploaded_file_mime_type">
+                        <option selected value="">Без фильтрации</option>
+                        <option value="image">изображения</option>
+                        <option value="video">видео</option>
+                        <option value="application">другие</option>
+                    </select>
+                </div>
+            </div>
+            <hr />
+            <div class="bg-dark text-white" id="file_select_path">
+                <h2 class="text-center">Выберите тип файла выше, если вам они необходимы для данной страницы</h2>
+            </div>
+        </div>
+        <%- include('./components/account_footer.ejs') %>
+        <script type="module" src="/js/admin_json_uploaded_files.js"></script>
+    </body>
+</html>

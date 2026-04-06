@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Все участники конкурса от вашей организации</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs', {page_name: 'verified_works'}) %>
+        <div class="container">
+            <% if (status == 'ok') { %>
+            <div class="card public-light">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } else if(status == 'error'){ %>
+            <div class="card text-white bg-danger">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <% if (participants.length > 0) { %>
+            <h1 class="text-center">Список участников от вашей  школы:</h1>
+            <div class="container">
+                <% participants.forEach(participant => { %>
+                    <div class="card">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <% if (participant.medias.contentMedias) { %>                             
+                                    <img class="card-img-top" src="<%= participant.medias.contentMedias[0].path %>" style="max-width: 80vw; height: 50vh; object-fit: contain;" alt="<%= participant.title %>" />
+                                <% } else{ %>
+                                    <img
+                                        src="/medias/icons/icon.jpeg"
+                                        class="img-fluid rounded-top"
+                                        style="max-width: 80vw; height: 50vh; object-fit: contain;"
+                                        alt="<%= participant.title %>"
+                                    />
+                                <% } %>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h4 class="card-title"><%= participant.title %></h4>
+                                    <h5>Номинация: <%= participant.nomination %></h5>
+                                    <hr />
+                                    <h5>Аннотация:</h5>
+                                    <div class="card-text">
+                                        <%- participant.annotation %>
+                                    </div>
+                                    <hr />
+                                    <% if (participant.current_average_rating > 0) { %>
+                                        <div>
+                                            <h5>Ваша средняя оценка за прошлый этап голосования:</h5>
+                                            <div class="flex-row" >
+                                                <span style="color: #ffc107;">
+                                                <% for( let index = 0; index < participant.current_average_rating; index++ ) { %>
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
+                                                        <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                                    </svg>
+                                                <% } %>
+                                                </span>
+                                                <% for( let index = 0; index < (10 - participant.current_average_rating); index++ ) { %>
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
+                                                        <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                                    </svg>
+                                                <% } %>
+                                            </div>
+                                            <h5><%= participant.current_average_rating %> из 10</h5>
+                                        </div>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+                        <a class="btn public-light" href="/participant?id=<%= participant.id %>" role="button">Посмотреть данную работу</a>
+                        <div class="card-footer text-secondary">
+                            <h5 class="text-center">Автор: <%= participant.surname + ' ' + participant.name + ' ' + participant.second_name %></h5>
+                        </div>
+                    </div>
+                    <br />
+                <% }) %>
+            </div>
+        <% } else{ %>
+            <div style="width: 100vw; height: 95vh;" class="d-flex align-items-center justify-content-center">
+                <div class="bg-info-subtle" >
+                    <h1 class="text-center">На данный момент от вашей образовательной организации нет ни одного участника!</h1>
+                </div>
+            </div>
+        <% } %>
+        <%- include('./components/account_footer.ejs') %>
+    </body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>управление образованием</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs', {page_name: 'education_managements'}) %>
+        <div class="container">
+            <% if (status == 'ok') { %>
+            <div class="card public-light">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } else if(status == 'error'){ %>
+            <div class="card text-white bg-danger">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } %>
+        </div>
+            <div class="container">
+                <div class="card">
+                    <h4 class="text-center">Общая информация:</h4>
+                    <ul class="list-group">
+                        <li class="list-group-item">Всего аккаунтов управления образования: <% if (education_managements) { %><%= education_managements.length %><% } else{ %><%= '0' %><% } %></li>
+                    </ul>
+                </div>
+            </div>
+            <% if (education_managements) { %>
+                <% if (education_managements.length > 0) { %>
+            <h1 class="text-center">Список организаций</h1>
+            <div class="container">
+                <% education_managements.forEach(education_management => { %>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5>ФИО представителя: <%= education_management.surname + ' ' + education_management.name + ' ' + education_management.second_name %></h5>
+                            <h5>Электронная почта: <%= education_management.email %></h5>
+                        </div>
+                        <hr />
+                        <% if (verified) { %>
+                            <div class="text-center">
+                                <h6 class="text-center">Этот представитель не сможет видеть статистику на платформе.</h6>
+                                <form action="/accounts/admin/change_verification_status/education_management" enctype="multipart/form-data" method="post">
+                                    <input type="hidden" name="email" value="<%= education_management.email %>">
+                                    <button type="submit" class="btn btn-danger">
+                                        Забанить аккаунт
+                                    </button>
+                                </form>
+                            </div>
+                        <% } else{ %>
+                                <div class="text-center">
+                                    <h6 class="text-center">Этому представителю управления образования будет доступна вся статистика по использованию платформы.</h6>
+                                    <form action="/accounts/admin/change_verification_status/education_management" enctype="multipart/form-data" method="post">
+                                        <input type="hidden" name="email" value="<%= education_management.email %>">
+                                        <button type="submit" class="btn btn-success">
+                                            Отметить как проверенного
+                                        </button>
+                                    </form>
+                                </div>
+                        <% } %>
+                        <br />
+                        <hr />
+                        <br />
+                        <h5 class="text-center">Все данные о данном представителе управления образования удаляются. Представитель управления образования не сможет восстановить аккаунт!</h5>
+                        <div class="text-center">
+                            <form action="/accounts/admin/remove_education_management" enctype="multipart/form-data" method="post">
+                                <input type="hidden" name="email" value="<%= education_management.email %>">
+                                <button
+                                    type="submit"
+                                    class="btn btn-danger"
+                                >
+                                    Удалить управление образованием
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <br />
+                <% }) %>
+            </div>
+        <% } 
+        } else{ %>
+            <div style="width: 100vw; height: 95vh;" class="d-flex align-items-center justify-content-center">
+                <div class="bg-success text-light" >
+                    <h1 class="text-center">Нет зарегистрированных аккаунтов управления образования</h1>
+                </div>
+            </div>
+        <% } %>
+        <%- include('./components/pagination.ejs',{
+            page_number,
+            route: '/accounts/admin/education_managements',
+            other_query_params_str: other_query_params,
+            page_count
+        }) %>
+        <%- include('./components/account_footer.ejs') %>
+    </body>
+</html>

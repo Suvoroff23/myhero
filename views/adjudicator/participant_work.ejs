@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <link rel="stylesheet" href="/css/rating.css">
+        <title>Аккаунт члена жюри</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs', {page_name: 'other'}) %>
+        <div class="container">
+            <% if (status == 'success') { %>
+            <div class="card text-white  public-light">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } else if(status == 'error'){ %>
+            <div class="card text-white  bg-danger">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <h1 class="text-center">Оцените работу участника по десятибалльной шкале</h1>
+        <div class="container">
+            <div class="card text-start">
+                <% if (participant.medias.contentMedias) { %>
+                    <img class="card-img-top" src="<%= participant.medias.contentMedias[0].path %>" style="max-width: 80vw; height: 50vh; object-fit: contain;" alt="<%= participant.title %>" />
+                <% } else{ %>
+                <div class="border p-5 text-center">
+                    <img class="card-img-top" src="/medias/icons/icon.jpeg" style="max-width: 80vw; height: 50vh; object-fit: contain;" alt="<%= participant.title %>" />
+                </div>
+                <% } %>
+                <div class="card-body">
+                    <h4 class="card-title text-center"><%= participant.title %></h4>
+                    <h4>Номинация: <%= participant.nomination %></h4>
+                    <hr />
+                    <div class="card-text">
+                        <%- participant.main_text %>
+                    </div>
+                </div>
+                <div class="card rating-card p-4">
+                    <% if ((current_stage > adjudicator_stage) || ((current_stage == -1) || (current_stage == 0) || (current_stage == 4))) {
+                       if(!rating){
+                        rating = 0;
+                       } 
+                        %>
+                    <div>
+                        <div class="flex-row" >
+                            <span style="color: #ffc107;">
+                            <% for( let index = 0; index < rating; index++ ) { %>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
+                                    <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                </svg>
+                            <% } %>
+                            </span>
+                            <% for( let index = 0; index < (10 - rating); index++ ) { %>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
+                                    <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                </svg>
+                            <% } %>
+                        </div>
+                        <h5><%= rating %> из 10</h5>
+                    </div>
+                    <% } else { %>
+                    <h5 class="mb-4"><% if (rating) { %>Вы можете изменить оценку<% } else{ %>Оцените работу участника<% } %></h5>
+                    <form action="/accounts/adjudicator/evaluate" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="participant_id" value="<%= participant.id %>">
+                        <div class="star-rating animated-stars">
+                            <input type="radio" id="star10" name="rating" value="10">
+                            <label for="star10">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 20 20">
+                                    <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                </svg>
+                            </label>
+                            <input type="radio" id="star9" name="rating" value="9">
+                            <label for="star9">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 20 20">
+                                    <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                </svg>
+                            </label>
+                            <input type="radio" id="star8" name="rating" value="8">
+                            <label for="star8">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 20 20">
+                                    <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                </svg>
+                            </label>
+                            <input type="radio" id="star7" name="rating" value="7">
+                            <label for="star7">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 20 20">
+                                    <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                </svg>
+                            </label>
+                            <input type="radio" id="star6" name="rating" value="6">
+                            <label for="star6">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 20 20">
+                                    <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                </svg>
+                            </label>
+                            <input type="radio" id="star5" name="rating" value="5">
+                            <label for="star5">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 20 20">
+                                    <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                </svg>
+                            </label>
+                            <input type="radio" id="star4" name="rating" value="4">
+                            <label for="star4">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 20 20">
+                                    <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                </svg>
+                            </label>
+                            <input type="radio" id="star3" name="rating" value="3">
+                            <label for="star3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 20 20">
+                                    <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                </svg>
+                            </label>
+                            <input type="radio" id="star2" name="rating" value="2">
+                            <label for="star2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 20 20">
+                                    <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                </svg>
+                            </label>
+                            <input type="radio" id="star1" name="rating" value="1">
+                            <label for="star1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 20 20">
+                                    <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                                </svg>
+                            </label>
+                        </div>
+                        <br />
+                        <h5><span id="rating_value"><% if (rating) { %><%= rating %><% } else { %>0<% } %></span> из 10</h5>
+                        <button type="submit" class="btn public-light" >
+                            Сохранить оценку
+                        </button>
+                    </form>
+                    <p class="text-muted mt-2"><% if (rating) { %>Нажмите, чтобы изменить оценку<% } else{ %>Нажмите, чтобы оцените работу участника<% } %></p>
+                    <% } %>
+                </div>
+                <a class="btn public-light" data-bs-toggle="offcanvas" href="#offcanvasParticipantInfo" role="button" aria-controls="offcanvasParticipantInfo">
+                    Дополнительная информация об участнике
+                </a>
+                <br/>
+                <a class="btn public-light" data-bs-toggle="offcanvas" href="#offcanvasHeroInfo" role="button" aria-controls="offcanvasHeroInfo">
+                    Дополнительная информация о герое
+                </a>
+                <div class="card-footer text-body-secondary">
+                    Автор: <%= participant.surname + " " + participant.name + " " + participant.second_name %>
+                </div>
+            </div>
+        </div>
+        <div class="offcanvas offcanvas-start w-100" tabindex="-1" id="offcanvasParticipantInfo" aria-labelledby="offcanvasParticipantInfoLabel">
+            <div class="offcanvas-header bg-dark text-light">
+              <h5 class="offcanvas-title" id="offcanvasParticipantInfoLabel">Информация об участнике</h5>
+              <button type="button" class="btn-close bg-secondary" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <div class="container">
+                    <div class="row justify-content-center align-items-center g-2">
+                        <div class="col">
+                            <% if (participant.medias.mainMedia.path) { %>
+                            <img
+                                src="<%= participant.medias.mainMedia.path %>"
+                                class="img-fluid rounded-top"
+                                alt="<%= participant.title %>"
+                            />
+                            <% } else{ %>
+                            <div class="border p-5 text-center">
+                                <img class="card-img-top" src="/medias/icons/icon.jpeg" style="max-width: 80vw; height: 50vh; object-fit: contain;" alt="<%= participant.title %>" />
+                            </div>
+                            <% } %>
+                        </div>
+                        <div class="col">
+                            <ul class="list-group">
+                                <li class="list-group-item">ФИО: <%= participant.surname %> <%= participant.name %> <%= participant.second_name %></li>
+                                <li class="list-group-item">Возраст: <%= participant.age %></li>
+                                <li class="list-group-item">Класс: <%= participant.class_number %></li>
+                                <li class="list-group-item">Школа: <%= organization.district + ', ' + organization.settlement + ', ' + organization.organization_name %></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="offcanvas offcanvas-start w-100" tabindex="-1" id="offcanvasHeroInfo" aria-labelledby="offcanvasHeroInfoLabel">
+            <div class="offcanvas-header bg-dark text-light">
+              <h5 class="offcanvas-title" id="offcanvasHeroInfoLabel">Информация о герое участника</h5>
+              <button type="button" class="btn-close bg-secondary" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <div class="container">
+                    <% if (participant.medias.contentMedias) { %>
+                    <!-- -------------     Carousel start ---------------------- -->
+                    <div id="carouselCaptions" class="carousel slide">
+                        <div class="carousel-indicators card flex-row" style="background-color: rgba(0, 16, 68, 0.114);">
+                        <% for( let index = 0; index < participant.medias.contentMedias.length; index++ ) { %>
+                            <button type="button"  data-bs-target="#carouselCaptions" data-bs-slide-to="<%= index %>" aria-label="<%= (index + 1) %>" <% if (index == 0) { %>class="active" aria-current="true" <% } %>></button>
+                        <% } %>
+                        </div>
+                        <div class="carousel-inner">
+                        <% for( let index = 0; index < participant.medias.contentMedias.length; index++ ) { %>
+                        <div class="carousel-item text-center <% if (index == 0) { %>active<% } %>">
+                            <img src="<%= participant.medias.contentMedias[index].path %>" style="max-width: 70vw; height: 50vh; object-fit: contain;" alt="<%= participant.hero_name %>">
+                        </div>
+                        <% } %>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselCaptions" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon card" style="background-color: rgba(0, 16, 68, 0.114);" aria-hidden="true"></span>
+                        <span class="visually-hidden">Предыдущий</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselCaptions" data-bs-slide="next">
+                        <span class="carousel-control-next-icon card" style="background-color: rgba(0, 16, 68, 0.114);" aria-hidden="true"></span>
+                        <span class="visually-hidden">Следующий</span>
+                        </button>
+                    </div>
+                    <!-- --------------    Carousel end ----------------------- -->
+                    <% } else{ %>
+                        <div class="border p-5 text-center">
+                            <img class="card-img-top" src="/medias/icons/icon.jpeg" style="max-width: 80vw; height: 50vh; object-fit: contain;" alt="<%= participant.title %>" />
+                        </div>
+                    <% } %>
+                </div>
+                <div class="container text-center">
+                    <div class="card">
+                        <div class="card-body">
+                            <ul class="list-group">
+                                <li class="list-group-item">ФИО героя: <%= participant.hero_name + ' ' + participant.hero_surname + ' ' + participant.hero_second_name %></li>
+                                <li class="list-group-item"><%- participant.hero_birth_death %></li>
+                            </ul>
+                            <div class="card-text text-start">
+                                <%- participant.hero_biography %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <%- include('./components/account_footer.ejs') %>
+        <script type="module" src="/js/rating.js"></script>
+    </body>
+</html>

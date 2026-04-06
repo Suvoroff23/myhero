@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Страница по управлению высказываниями</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs', {page_name: 'contest_dates'}) %>
+        <div class="container">
+            <% if (status == 'ok') { %>
+            <div class="card public-light">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } else if(status == 'error'){ %>
+            <div class="card text-white  bg-danger">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <div class="public-light p-1">
+            <h1 class="text-center">Страница управления этапами:</h1>
+        </div>
+        <br />
+        <h2 class="text-center">Текущие даты:</h2>
+        <br />
+        <div class="container">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="text-center">Загрузка работ:</h3>
+                    <h5 class="text-center"><%= upload_stage_start %> - <%= stage_1_start %></h5>
+                    <hr />
+                    <h3 class="text-center">Этапы голосования:</h3>
+                    <div class="overflow-auto">
+                        <table class="table table-dark table-striped" style="max-width: 99vw; min-width: 700px;">
+                            <thead>
+                                <tr class="table-primary">
+                                  <th scope="col">Этап</th>
+                                  <th scope="col">Начало</th>
+                                  <th scope="col">Конец</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Школьный</th>
+                                    <td><%= stage_1_start %></td>
+                                    <td><%= stage_2_start %></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Районный</th>
+                                    <td><%= stage_2_start %></td>
+                                    <td><%= stage_3_start %></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Краевой</th>
+                                    <td><%= stage_3_start %></td>
+                                    <td><%= stage_3_end %></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="card">
+                <div class="card-body">
+                    <form action="/accounts/admin/contest_dates" enctype="multipart/form-data" method="post">
+                        <div class="public-light p-1"><h4 class="text-center">Загрузка работ</h4></div>
+                        <div class="mb-3">
+                            <label for="upload_stage_start" class="form-label">Дата начала загрузки работ:</label>
+                            <input
+                                type="date"
+                                class="form-control"
+                                name="upload_stage_start"
+                                id="upload_stage_start"
+                                value="<%= upload_stage_start %>"
+                            />
+                        </div>
+                        <div class="mb-3">
+                            <label for="upload_stage_end" class="form-label">Дата окончания загрузки работ (редактируйте начало школьного этапа):</label>
+                            <input
+                                type="date"
+                                class="form-control"
+                                id="upload_stage_end"
+                                value="<%= stage_1_start %>"
+                                disabled
+                            />
+                        </div>
+                        <div class="public-light p-1"><h4 class="text-center">Школьный этап</h4></div>
+                        <div class="mb-3">
+                            <label for="stage_1_start" class="form-label">Дата начала школьного этапа:</label>
+                            <input
+                                type="date"
+                                class="form-control"
+                                name="stage_1_start"
+                                id="stage_1_start"
+                                value="<%= stage_1_start %>"
+                            />
+                        </div>
+                        <div class="mb-3">
+                            <label for="stage_1_end" class="form-label">Дата окончания школьного этапа (редактируйте начало районного этапа):</label>
+                            <input
+                                type="date"
+                                class="form-control"
+                                id="stage_1_end"
+                                value="<%= stage_2_start %>"
+                                disabled
+                            />
+                        </div>
+                        <div class="public-light p-1"><h4 class="text-center">Районный этап</h4></div>
+                        <div class="mb-3">
+                            <label for="stage_2_start" class="form-label">Дата начала районного этапа:</label>
+                            <input
+                                type="date"
+                                class="form-control"
+                                name="stage_2_start"
+                                id="stage_2_start"
+                                value="<%= stage_2_start %>"
+                            />
+                        </div>
+                        <div class="mb-3">
+                            <label for="stage_2_end" class="form-label">Дата окончания районного этапа (редактируйте начало краевого этапа):</label>
+                            <input
+                                type="date"
+                                class="form-control"
+                                id="stage_2_end"
+                                value="<%= stage_3_start %>"
+                                disabled
+                            />
+                        </div>
+                        <div class="public-light p-1"><h4 class="text-center">Краевой этап</h4></div>
+                        <div class="mb-3">
+                            <label for="stage_3_start" class="form-label">Дата начала краевого этапа:</label>
+                            <input
+                                type="date"
+                                class="form-control"
+                                name="stage_3_start"
+                                id="stage_3_start"
+                                value="<%= stage_3_start %>"
+                            />
+                        </div>
+                        <div class="mb-3">
+                            <label for="stage_3_end" class="form-label">Дата окончания краевого этапа:</label>
+                            <input
+                                type="date"
+                                class="form-control"
+                                name="stage_3_end"
+                                id="stage_3_end"
+                                value="<%= stage_3_end %>"
+                            />
+                        </div>
+                        <div class="flex-row align-items-center justify-content-evenly">
+                            <button type="submit" class="btn public-light">
+                                Изменить даты
+                            </button>
+                            <h4>Все даты начала и окончания считаются с 00:00!</h4>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <%- include('./components/account_footer.ejs') %>
+    </body>
+</html>

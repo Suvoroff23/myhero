@@ -1,0 +1,90 @@
+<% 
+    function parseEventTypeNumber(event_type_number) {
+        
+        var result = '';
+        switch (event_type_number) {
+            case 0:
+                result = 'статьи для всех пользователей в разделе новости';
+                break;
+            case 1:
+                result = 'анонсы для всех пользователей';
+                break;
+            case 2:
+                result = 'статьи в личном кабинете для участника конкурса';
+                break;
+            case 3:
+                result = 'статьи в личном кабинете для образовательной организации';
+                break;
+            case 4:
+                result = 'статьи в личном кабинете для члена жюри';
+                break;
+            case 5:
+                result = 'статьи в личном кабинете для представителя управления образования';
+                break;
+            default:
+                result = 'Ошибка! Не удалось определить тип статьи';
+                break;
+        }
+
+        return result;
+        
+    }
+
+%>
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Страница статистики по членам жюри</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs', {page_name: 'events'}) %>
+        <div class="container">
+            <h2 class="text-center">Вы можете добавить новую статью</h2>
+            <div class="card p-5">
+                <form action="/accounts/admin/add_event" enctype="multipart/form-data" method="post">
+                    <div class="mb-3">
+                        <label for="add_title" class="form-label">Название статьи:</label>
+                        <input type="text" class="form-control" name="title" id="add_title" required />
+                    </div>
+                    <hr />
+                    <div class="mb-3">
+                        <label for="add_media" class="form-label">Выберите изображение  к статье (дополнительно):</label>
+                        <input type="file" class="form-control" name="media" accept="image/*" />
+                    </div>
+                    <hr />
+                    <div class="mb-3">
+                        <label for="add_annotation" class="form-label">Аннотация статьи:</label>
+                        <textarea class="summernote" name="annotation" id="add_annotation" required></textarea>
+                    </div>
+                    <hr />
+                    <div class="mb-3">
+                        <label for="add_main_text" class="form-label">Главный текст статьи:</label>
+                        <textarea class="summernote" name="main_text" id="add_main_text" required></textarea>
+                    </div>
+                    <hr />
+                    <div class="mb-3">
+                        <label for="add_event_type" class="form-label">Тип аудитории статьи:</label>
+                        <select class="form-select form-select-lg" name="event_type" id="add_event_type" required>
+                            <option selected value="0">для всех пользователей в разделе новости</option>
+                            <option value="1">анонсы для всех пользователей</option>
+                            <option value="2">статья в личном кабинете для участника конкурса</option>
+                            <option value="3">статья в личном кабинете для образовательной организации</option>
+                            <option value="4">статья в личном кабинете для члена жюри</option>
+                            <option value="5">статья в личном кабинете для представителя управления образования</option>
+                        </select>
+                    </div>
+                    <hr />
+                    <div class="mb-3">
+                        <label for="add_event_publication_date">Дата публикации:</label>
+                        <input type="date" class="form-control" name="publication_date" required />
+                    </div>
+                    <button type="submit" class="btn public-light">
+                        Добавить
+                    </button>
+                </form>
+            </div>
+        </div>
+        <%- include('./components/account_footer.ejs') %>
+    </body>
+</html>

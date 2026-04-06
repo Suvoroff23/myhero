@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Страница по управлению высказываниями</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs', {page_name: 'codex'}) %>
+        <h1 class="text-center">Страница редактирования высказывания</h1>
+        <div class="container">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row justify-content-center align-items-center g-2">
+                        <% if (codex.media) { %>
+                            <% if (codex.media.path) { %>
+                            <div class="col-md-4">
+                                <img src="<%= codex.media.path %>" style="max-width: 100%; max-height: 100%; object-fit: contain;" alt="высказывание" />
+                            </div>
+                            <% } %>
+                        <% } %>
+                        <div class="col-md-8">
+                            <%- codex.main_text %>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer text-center">
+                    <form action="/accounts/admin/codex/remove?id=<%= codex.id %>" enctype="multipart/form-data" method="post">
+                        <button type="submit" class="btn btn-danger">
+                            Удалить высказывание
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <hr />
+        <div class="container">
+            <div class="card">
+                <div class="card-body">
+                    <form action="/accounts/admin/codex/update/media?id=<%= codex.id %>" enctype="multipart/form-data" method="post">
+                        <div class="mb-3">
+                            <label for="update_media" class="form-label">Обновить изображение:</label>
+                            <input type="file" accept="image/*" class="form-control" name="media" id="update_media" required />
+                        </div>
+                        <button type="submit" class="btn public-light">
+                            Обновить изображение к высказыванию
+                        </button>
+                    </form>
+                    <hr />
+                    <form action="/accounts/admin/codex/update/text?id=<%= codex.id %>" enctype="multipart/form-data" method="post">
+                        <div class="mb-3">
+                            <label for="update_text" class="form-label">Обновить текст высказывания:</label>
+                            <textarea class="summernote" name="main_text" id="update_text" required></textarea>
+                        </div>
+                        <button type="submit" class="btn public-light">
+                            Обновить текст высказывания
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <%- include('./components/account_footer.ejs') %>
+    </body>
+</html>

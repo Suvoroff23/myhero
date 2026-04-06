@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <%- include('./components/account_head.ejs') %>
+        <title>Аккаунт представителя управления образования</title>
+    </head>
+    <body>
+        <%- include('./components/account_navbar.ejs', {page_name: 'account'}) %>
+        <% if (!verified) { %>
+            <h1 class="text-center">Аккаунт представителя управления образования</h1>
+        <% } %>
+        <div class="container">
+            <% if (status == 'ok') { %>
+            <div class="card public-light">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } else if(status == 'error'){ %>
+            <div class="card text-white  bg-danger">
+                <div class="card-body">
+                    <h4 class="card-title"><%- msg %></h4>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <% if (verified) { %>
+        <div class="bg-success text-light">
+            <h2 class="text-center">Ваш аккаунт верифицирован администратором платформы. Вам доступна вся статистика по использованию платформы!</h2>
+        </div>
+        <% } %>
+        <div class="container">
+            <div class="card">
+                <div class="card-body">
+                    <ul class="list-group">
+                        <li class="list-group-item">Имя представителя: <%= education_management.name %></li>
+                        <li class="list-group-item">Фамилия представителя: <%= education_management.surname %></li>
+                        <li class="list-group-item">Отчество представителя: <%= education_management.second_name %></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <% if (!verified) { %>         
+        <br />
+        <hr />
+        <br />
+        <div class="container">
+            <form action="/accounts/education_management/update/name" enctype="multipart/form-data" method="post">
+                <div class="mb-3">
+                    <label for="update_name" class="form-label">Введите ваше имя</label>
+                    <input type="text" name="name" required class="form-control" id="update_name" aria-describedby="init_update_name_help">
+                    <div id="init_update_name_help" class="form-text">Вы можете изменить свое имя в аккаунте.</div>
+                </div>
+                <button type="submit" class="btn public-light">Изменить своё имя в аккаунте</button>
+            </form>
+            <hr />
+            <form action="/accounts/education_management/update/surname" enctype="multipart/form-data" method="post">
+                <div class="mb-3">
+                    <label for="init_surname" class="form-label">Введите вашу фамилию</label>
+                    <input type="text" name="surname" required class="form-control" id="init_surname" aria-describedby="init_surname_help">
+                    <div id="init_surname_help" class="form-text">Вы можете изменить свою фамилию в аккаунте.</div>
+                </div>
+                <button type="submit" class="btn public-light">Изменить свою фамилию в аккаунте</button>
+            </form>
+            <hr />
+            <form action="/accounts/education_management/update/second_name" enctype="multipart/form-data" method="post">
+                <div class="mb-3">
+                    <label for="init_second_name" class="form-label">Введите ваше отчество</label>
+                    <input type="text" name="second_name" required class="form-control" id="init_second_name" aria-describedby="init_second_name_help">
+                    <div id="init_second_name_help" class="form-text">Ваше отчество может использоваться для формирования и отправки грамот за оценивание работ участников.</div>
+                </div>
+                <button type="submit" class="btn public-light">Изменить отчество в аккаунте</button>
+            </form>
+        </div>
+        <% } %>
+        <br />
+        <br />
+    <%- include('./components/account_footer.ejs') %>
+    </body>
+</html>
